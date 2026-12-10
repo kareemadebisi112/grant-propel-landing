@@ -23,6 +23,7 @@
      keeps one row per person and never lets an earlier save replace a later one.
      Kareem: copy this folder to /survey/ on the site, with css/guide.css. Don't load the live /css/style.css here. -->
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="M6yi4aW6XnpCejR8ztJAEQ" async></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
@@ -532,6 +533,10 @@ async function finish() {
   try {
     if (!bot && !state.sent.answers) { await post('answers', sent.answers); state.sent.answers = true; save(); }
     if (!bot && state.email && !state.sent.early) { await post('early_copy', sent.early_copy); state.sent.early = true; save(); }
+    // Analytics: one event per completed submission. Counts and link group only; never answers or the email.
+    if (!bot && !testing && window.AhrefsAnalytics != null) {
+      try { window.AhrefsAnalytics.sendEvent('survey_submit', { version: state.version, path: state.path, source: state.source }); } catch (e) {}
+    }
     clearStore();
     endScreen('done', sent);
   } catch (err) {
