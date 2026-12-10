@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keep noindex: the survey is shared by link only. -->
+<meta name="robots" content="noindex">
+<title>2027 guide survey | Grant Propel</title>
+<!-- DRAFT 1 (Dec 7, 2026). Survey page for grantpropel.com/survey/, open Wed Dec 9 to Wed Dec 23, 2026.
+     It shapes the 2027 edition of the small-business guide (internal name Marcus Playbook), on sale Tue Jan 12.
+     Vault note: 20 Ventures/GP - Grant Propel/Product/GP - 2027 Guide Survey (Dec 9 to 23).md (copy, question-to-decision table, setup steps).
+     Built on Homepage v2 through css/guide.css, like the guide pages. No photos. The plane is the site's own logo.svg, unchanged.
+     Two versions from one page: the full survey (12 questions) and the short one (6 questions) at ?v=short (or #short).
+     Dec 9, later: a nonprofit path (Q1 "I work for a nonprofit" no longer stops; 8 questions) and two program questions on every path (q13, q14).
+     Full is now 14 questions, short 8. New columns all match q<number>_<name>, so the Sheet script adds them without a redeploy.
+     Dec 9: the five survey musts applied (vault GP Decision Log 69): two new Q6 reasons, Q7's first option reworded, Q3 on the short version.
+     Add ?from=<word> to each link you send (for example ?from=owners and ?v=short&from=passon) so the groups can be read apart.
+     ?test=1 skips the dates and marks the row source as test, for checking the setup before Dec 9.
+     TO GO LIVE: change SURVEY_CONFIG at the top of the script (route and endpoint). Until then it runs in preview mode:
+     nothing is sent, the thank-you screen shows, and the answers go to the browser console.
+     Dec 9: on the 'sheet' route the page also saves a "partial" row after each screen (same response_id, last_step = screens done),
+     so answers from people who stop partway aren't lost. The receiver script (deliverables/web/tools/survey-sheet-receiver.gs)
+     keeps one row per person and never lets an earlier save replace a later one.
+     Kareem: copy this folder to /survey/ on the site, with css/guide.css. Don't load the live /css/style.css here. -->
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/guide.css">
+<style>
+/* VOICE: a short, plain interview from Grant Propel. Owners' own words, no pitch.
+   IDEA: an intake card handed across a desk, one set of questions at a time.
+   PICTURE: the white question card on Homepage v2's near-black green, plus grid behind it, progress bar on top.
+   COLOUR and TYPE: guide.css tokens only (night ground, white card, #006B2B on white, #00CE67 on dark only); Poppins through --font.
+   LAYOUT: one calm centred column; Back and Next pinned to the foot of the card so they stay under the thumb on a phone. */
+.sv { position: relative; overflow: hidden; padding: 8px 0 96px; }
+.sv.plus::after { right: 0; top: 0; }
+.sv-col { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+.hide { display: none !important; }
+
+/* Intro, on the dark ground */
+.sv-intro { padding: 32px 0 8px; }
+.sv-intro h1 { margin-bottom: 20px; color: var(--white); }
+.sv-intro .label { color: var(--accent); }
+.sv-intro .lede { color: rgba(255, 255, 255, .86); max-width: 600px; }
+.sv-facts { list-style: none; margin: 28px 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sv-facts li { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 999px; padding: 9px 16px; font-size: 15px; line-height: 1.3; color: var(--white); white-space: nowrap; }
+.sv-note { margin-top: 22px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .72); max-width: 560px; }
+.sv-small-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 20px 0 16px; color: rgba(255, 255, 255, .8); font-size: 14px; }
+.sv-small-head b { font-weight: 500; color: var(--white); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+
+/* The card */
+.sv-card { background: var(--white); color: var(--muted); border-radius: 16px; padding: 32px 40px 0; }
+.sv-prog { display: grid; gap: 10px; margin-bottom: 28px; }
+.sv-prog-text { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.4; }
+.sv-prog-text b { font-weight: 500; color: var(--g700); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+.sv-bar { height: 8px; border-radius: 99px; background: var(--mist); overflow: hidden; }
+.sv-bar i { display: block; height: 100%; width: 0; background: var(--g700); border-radius: 99px; }
+@media (prefers-reduced-motion: no-preference) { .sv-bar i { transition: width .3s ease; } .sv-in { animation: svIn .25s ease both; } @keyframes svIn { from { transform: translateY(8px); } } }
+.sv-title { font-size: 28px; line-height: 1.2; margin-bottom: 28px; outline: none; }
+
+/* Questions */
+.q { border: 0; margin: 0 0 36px; padding: 0; min-width: 0; }
+.q-text { display: block; padding: 0; font-size: 19px; line-height: 1.4; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+.q-hint { font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+.q-hint:empty { display: none; }
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; gap: 14px; align-items: flex-start; min-height: 52px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); font-size: 16px; line-height: 1.45; cursor: pointer; }
+.opt:hover { border-color: var(--ink); }
+.opt input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--g700); cursor: pointer; }
+.opt:has(input:checked) { border-color: var(--g700); background: var(--mist); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--g700); outline-offset: 2px; }
+.opt:has(input:disabled) { opacity: .6; cursor: not-allowed; }
+.opt:has(input:disabled) input { cursor: not-allowed; }
+.field { display: block; width: 100%; font: inherit; font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--white); border: 1px solid #9aa5a3; border-radius: 8px; padding: 12px 14px; min-height: 48px; }
+textarea.field { min-height: 104px; resize: vertical; }
+.field:focus-visible { outline: 3px solid var(--g700); outline-offset: 1px; border-color: var(--g700); }
+.other-wrap { margin: 2px 0 0 0; }
+.other-wrap label { display: block; font-size: 14px; margin: 8px 0 6px; color: var(--ink); }
+.sv-error { margin: -18px 0 24px; padding: 12px 14px; border-left: 3px solid var(--ink); background: var(--mist); color: var(--ink); font-size: 15px; line-height: 1.45; }
+.sv-error:empty { display: none; }
+.sv-error.top { margin: 0 0 20px; }
+
+/* Early copy */
+.early { border-top: 1px solid var(--ink); padding-top: 24px; }
+.early h3 { font-size: 21px; margin-bottom: 8px; }
+.early > p { margin-bottom: 18px; }
+.early .lbl { display: block; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+.early .opt { margin-top: 12px; }
+.consent { font-size: 14px; line-height: 1.5; margin-top: 12px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Back and Next, pinned to the foot of the card */
+.sv-actions { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px -40px 0; padding: 16px 40px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--white); border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; }
+.btn-back { font: inherit; font-size: 16px; font-weight: 500; color: var(--g700); background: none; border: 0; padding: 12px 4px; min-height: 48px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.btn-back:disabled { visibility: hidden; }
+.sv-actions .btn { min-height: 52px; }
+.sv-actions .btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+
+/* End screens, inside the card */
+.sv-end { padding-bottom: 36px; }
+.sv-end .done { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--g700); margin-bottom: 14px; }
+.sv-end .done::before { content: ""; width: 12px; height: 7px; border-left: 2px solid var(--g700); border-bottom: 2px solid var(--g700); transform: rotate(-45deg) translateY(-2px); }
+.sv-end h2 { font-size: 32px; line-height: 1.15; margin-bottom: 14px; outline: none; }
+.sv-end p + p { margin-top: 12px; }
+.sv-end .home { display: inline-block; margin-top: 24px; font-weight: 500; text-underline-offset: 4px; }
+.sv-end details { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 14px; }
+.sv-end summary { cursor: pointer; color: var(--g700); font-weight: 500; }
+.sv-end pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--mist); color: var(--ink); border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.5; max-height: 360px; overflow: auto; }
+
+.sv-foot { padding: 32px 0 40px; }
+
+@media (max-width: 600px) {
+  .sv-intro { padding-top: 16px; }
+  .sv-facts li { font-size: 14px; padding: 8px 13px; }
+  .sv-card { padding: 24px 18px 0; border-radius: 12px; }
+  .sv-actions { margin: 8px -18px 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); border-radius: 0 0 12px 12px; }
+  .sv-actions .btn { padding: 16px 22px; }
+  .sv-title { font-size: 24px; margin-bottom: 22px; }
+  .q-text { font-size: 18px; }
+  .sv-end { padding-bottom: 28px; }
+  .sv-end h2 { font-size: 27px; }
+}
+</style>
+</head>
+<body class="page-fill">
+
+<!-- PREVIEW BAR: shows only while SURVEY_CONFIG.route is 'preview' -->
+<div class="review-bar hide" id="review-bar"><strong>Preview.</strong> Nothing is sent; answers show at the end and in the browser console.<a href="#full" id="go-full">Full survey</a><a href="#short" id="go-short">Short version</a><button type="button" id="restart">Start over</button></div>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a href="../" class="nav-logo" aria-label="Grant Propel home"><img src="../logo.svg" alt="" width="50" height="34"><span class="nav-wordmark">Grant Propel</span></a>
+  </div>
+</header>
+
+<main class="sv plus">
+  <div class="wrap">
+    <div class="sv-col">
+
+      <!-- Intro: the first screen -->
+      <section class="sv-intro" id="intro" aria-labelledby="intro-h">
+        <p class="label">2027 guide survey</p>
+        <h1 class="h-display" id="intro-h">Help shape the 2027 grant guide for small business owners.</h1>
+        <p class="lede">We&rsquo;re putting together the 2027 edition of our guide, and we want to hear how grants look from where you sit before we write it. Most answers are one tap. &ldquo;Never bothered with them&rdquo; is a fine answer.</p>
+        <ul class="sv-facts">
+          <li id="fact-count">12 questions</li>
+          <li>Open Dec 9 to Dec 23</li>
+          <li>No name needed</li>
+        </ul>
+        <button type="button" class="btn btn-light" id="start">Start</button>
+        <p class="sv-note">Your answers come to the Grant Propel team. We read them together, and any words we quote stay unnamed. We may also share combined counts, with no names, to show funders where funding is missing.</p>
+        <noscript><p class="sv-note">This survey needs JavaScript turned on in your browser.</p></noscript>
+      </section>
+
+      <div class="sv-small-head hide" id="small-head"><b>2027 guide survey</b><span>Open Dec 9 to Dec 23</span></div>
+
+      <!-- The questions: one group per screen -->
+      <form class="sv-card hide" id="survey" novalidate aria-labelledby="step-title">
+        <div class="sv-prog" id="prog">
+          <div class="sv-prog-text"><b id="prog-step">Step 1 of 8</b><span id="prog-name"></span></div>
+          <div class="sv-bar" role="progressbar" aria-label="Survey progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" id="bar"><i id="bar-fill"></i></div>
+        </div>
+        <h2 class="sv-title" id="step-title" tabindex="-1"></h2>
+        <div id="step-body"></div>
+        <p class="sv-error top" id="send-error" role="alert"></p>
+        <div class="hp" aria-hidden="true"><label for="company-site">Leave this empty</label><input type="text" id="company-site" name="company_site" tabindex="-1" autocomplete="off"></div>
+        <div class="sv-actions">
+          <button type="button" class="btn-back" id="back">Back</button>
+          <button type="submit" class="btn btn-dark" id="next">Next</button>
+        </div>
+      </form>
+
+      <!-- End screens -->
+      <section class="sv-card sv-end hide" id="end" aria-live="polite">
+        <p class="done" id="end-label">Sent</p>
+        <h2 id="end-h" tabindex="-1">Thanks, that&rsquo;s everything.</h2>
+        <div id="end-body"></div>
+        <a class="home" href="../">Back to Grant Propel</a>
+        <details class="hide" id="preview-dump"><summary>What would have been sent (preview only)</summary><pre id="preview-json"></pre></details>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer sv-foot">
+  <div class="wrap">
+    <p class="copyright">&copy; 2026 Grant Propel. All rights reserved. &nbsp;&middot;&nbsp; <a href="../policy/">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<script>
+{
+/* =====================================================================================
+   SURVEY CONFIG: the only block to change before the survey goes live.
+   route:
+     'preview'      nothing is sent. The thank-you screen shows, and the answers go to the console. (default)
+     'sheet'        answers POST as JSON to a Google Apps Script web app that adds a row to a Google Sheet.
+                    Put the web app URL (it ends in /exec) in endpoint. Recommended; setup in the vault note.
+     'google-form'  answers POST to a Google Form. endpoint is the form's .../formResponse URL, and every
+                    value in fields becomes that form's entry ID (entry.123456789). earlyCopyEndpoint is a
+                    second form for the email, so the email never sits next to the answers.
+   opens / closes: the page shows "opens Wed Dec 9" before and "closed" after (live routes only).
+   fields: the column (or entry) name each answer is sent under. Change the right-hand side only.
+   ===================================================================================== */
+const SURVEY_CONFIG = {
+  route: 'sheet',
+  endpoint: 'https://script.google.com/macros/s/AKfycby0KPlIWavR5nkeoXFm9HvTgzCy8uQCGalFbYZriAIK9VchSZztg21FdtWlulwczRuH/exec', // GP survey receiver v2, Mark's Sheet (Dec 9)
+  earlyCopyEndpoint: '',
+  opens: '2026-12-09T00:00:00-05:00',
+  closes: '2026-12-23T23:59:59-05:00',
+  fields: {
+    version: 'version', source: 'source', status: 'status', last_step: 'last_step', response_id: 'response_id',
+    who: 'q1_who', kind: 'q2_kind', kind_other: 'q2_kind_other', where: 'q3_where',
+    view: 'q4_view', view_why: 'q4_why', applied: 'q5_applied',
+    stopped: 'q6_stopped', stopped_other: 'q6_other',
+    want: 'q7_want', want_order: 'q7_order',
+    scam: 'q8_scam', fill_in: 'q9_fill_in',
+    cover: 'q10_cover', cover_own: 'q10_cover_own', cover_order: 'q10_order',
+    price: 'q11_price', ask: 'q12_ask',
+    // Dec 9: the two program questions (both paths share a column) and the nonprofit path.
+    program: 'q13_program', program_np: 'q13_program', program_other: 'q13_program_other', program_np_other: 'q13_program_other',
+    program_order: 'q13_order', program_np_order: 'q13_order',
+    gp: 'q14_gp', gp_np: 'q14_gp', gp_other: 'q14_gp_other', gp_np_other: 'q14_gp_other', gp_order: 'q14_order', gp_np_order: 'q14_order',
+    np_size: 'q21_np_size', np_view: 'q22_np_view', np_view_why: 'q22_np_why',
+    np_stopped: 'q23_np_stopped', np_stopped_other: 'q23_np_other', np_want: 'q24_np_want', np_want_order: 'q24_np_order',
+    email: 'email', consent: 'consent'
+  }
+};
+
+/* ===== The questions. Wording comes from the vault note; change it there first. ===== */
+const Q = {
+  who: { type: 'radio', required: true, text: 'Which fits you best?', hint: 'Pick one to keep going.',
+    options: ['I run a business, open under 2 years', 'I run a business, open 2 years or more', 'I’m getting ready to open one', 'I work for a nonprofit', 'None of these'],
+    screenOut: ['None of these'], branch: { 'I work for a nonprofit': 'nonprofit' } },
+  kind: { type: 'radio', required: true, text: 'What kind of business is it?',
+    options: ['Services, like cleaning, towing or consulting', 'Food or drink', 'A shop, in person or online', 'Making things, like crafts, engraving or printing', 'Trades or construction', 'Beauty or personal care', 'Creative work, like art, photos or design', 'Health or care'],
+    other: 'Something else', otherField: 'kind_other', otherLabel: 'What kind?' },
+  where: { type: 'radio', required: true, text: 'Where is it?', options: ['Maryland', 'DC or Virginia', 'Another US state', 'Outside the US'] },
+  view: { type: 'radio', required: true, text: 'Honestly, what do you think about small business grants right now?',
+    options: ['They’re out there for a business like mine', 'Maybe, but I doubt it', 'Some are real but they’re rare', 'There are fewer for a business like mine than there used to be', 'They’re mostly meant for someone else', 'Not sure they’re even real', 'Never really thought about it'] },
+  view_why: { type: 'text', text: 'What makes you say that?', hint: 'Optional. A few words is plenty.' },
+  applied: { type: 'radio', required: true, text: 'Have you ever applied for a grant?',
+    options: ['Yes, and I got it', 'Yes, but I got rejected', 'Just applied and waiting to hear back', 'Started one but never sent it', 'Looked at one but never started', 'Never'] },
+  stopped: { type: 'check', required: true, text: 'What’s stopped you from applying, or from applying more?', hint: 'Pick all that sound like you.',
+    options: ['They don’t seem to be for my kind of business', 'My business is too small', 'Not sure I’d stand out enough to win one', 'Didn’t think we’d even qualify', 'My ducks aren’t in a row yet (paperwork, books, credit)', 'Seemed like a bunch of paperwork', 'Thought you had to write in some special grant voice', 'Worried it might be a scam', 'I need money now, not later', 'You have to spend it first and wait to get paid back', 'I know they exist, but where?', 'Didn’t seem worth the time', 'Nothing. I apply when one makes sense'],
+    exclusive: 'Nothing. I apply when one makes sense', other: 'Something else', otherField: 'stopped_other', otherLabel: 'What else?' },
+  want: { type: 'check', required: true, max: 3, shuffle: true, text: 'Which of these would you most want in a grant guide?', hint: 'Pick up to 3.',
+    options: ['What changed for 2027, and which kinds of grants a business like mine can still apply to', 'Other money besides grants, like small loans from local lenders', 'How to tell if a grant is worth the time before I start', 'How to tell a real grant from a scam', 'Answers I write once and reuse, so I’m not starting from zero', 'Getting my ducks in a row first: paperwork, registrations, credit', 'What funders want to hear, and how they score it', 'What a grant will pay for, like equipment or inventory', 'A calendar so I don’t miss a deadline', 'What happens after I apply, and what to do if I get rejected'] },
+  scam: { type: 'radio', required: true, text: 'Has anyone ever offered you a grant, then asked for a “processing fee” or “release fee” to send it?',
+    options: ['Yes, it happened to me', 'Yes, it happened to someone I know', 'I’ve seen offers like that', 'No'] },
+  fill_in: { type: 'radio', required: true, text: 'One part of the guide has you write the answers most applications ask for, once, so you’re not starting from zero next time. How would you fill it in?',
+    options: ['On my phone', 'On a computer', 'Printed out, with a pen', 'I’d read it but skip that part'] },
+  cover: { type: 'radio', required: true, shuffle: true, text: 'Which cover line would make you pick up the guide?',
+    options: ['Win the funding you still qualify for.', 'Win the funding you already qualify for.', 'Stop applying to everything.', 'No gurus. No hype. Just how funding actually works.'],
+    other: 'None of these', otherField: 'cover_own', otherLabel: 'What would you call it?' },
+  price: { type: 'radio', required: true, text: 'The 2027 guide will cost $29, one time. What would you do?',
+    options: ['Buy it', 'Read a free sample chapter first, then decide', 'Buy it if someone I trust said it’s good', 'Not at that price', 'I wouldn’t pay for a grant guide'] },
+  ask: { type: 'text', text: 'If you could ask someone who really knows grants one thing, what would you ask?', hint: 'Optional.' },
+  // Dec 9: what they'd want in a grant program, and from GP. Same columns on both paths, worded for each.
+  program: { type: 'check', required: true, max: 3, shuffle: true, text: 'If someone set up a grant program for small businesses like yours, what would matter most?',
+    hint: 'Pick up to 3.',
+    options: ['Money that comes up front, not after I spend it', 'A short application, not a bunch of paperwork', 'Hearing back fast', 'Open to a business like mine', 'Small grants I’d have a real shot at', 'Bigger grants, even if fewer people get them', 'It pays for what I need, like equipment or inventory', 'Someone I can ask when I’m stuck', 'Feedback if I get a no'],
+    other: 'Something else', otherField: 'program_other', otherLabel: 'What else?' },
+  gp: { type: 'check', required: true, max: 3, shuffle: true, text: 'Besides the guide, what would you want from Grant Propel?', hint: 'Pick up to 3.',
+    options: ['A weekly email with grants worth a look', 'A quick check on whether a grant is worth the time', 'Reminders before deadlines', 'Someone to look over my application before I send it', 'Help writing the application', 'Other owners going through it at the same time', 'The guide is enough for me'],
+    exclusive: 'The guide is enough for me', other: 'Something else', otherField: 'gp_other', otherLabel: 'What else?' },
+  program_np: { type: 'check', required: true, max: 3, shuffle: true, text: 'If someone set up a grant program for organizations like yours, what would matter most?',
+    hint: 'Pick up to 3.',
+    options: ['Money we can use where we need it most, not only for one program', 'Open applications, not invitation-only', 'A short application', 'Simple reporting after the award', 'Funding for more than one year', 'Hearing back fast', 'Someone at the funder we can talk to', 'Feedback if we get a no'],
+    other: 'Something else', otherField: 'program_np_other', otherLabel: 'What else?' },
+  gp_np: { type: 'check', required: true, max: 3, shuffle: true, text: 'What would you want from Grant Propel?', hint: 'Pick up to 3.',
+    options: ['A weekly email with grants worth a look', 'A quick check on whether a grant is worth the time', 'A deadline calendar the whole team can see', 'Answers we write once and reuse', 'Someone to look over an application before we send it', 'Help with reports after an award', 'Nothing right now'],
+    exclusive: 'Nothing right now', other: 'Something else', otherField: 'gp_np_other', otherLabel: 'What else?' },
+  // Dec 9: the nonprofit path (Q1 "I work for a nonprofit"). Shares Q1 and Q3 with the business path.
+  np_size: { type: 'radio', required: true, text: 'About how big is your organization’s yearly budget?',
+    options: ['Under $250,000', '$250,000 to $1 million', 'More than $1 million', 'Not sure'] },
+  np_view: { type: 'radio', required: true, text: 'Honestly, how do grants feel for your organization right now?',
+    options: ['Steady. We win our share', 'Worth it, but harder to win than they used to be', 'More of the ones that fit us are invitation-only', 'We wonder how much longer we should keep trying', 'We barely have time to apply', 'We’re new to grants'] },
+  np_view_why: { type: 'text', text: 'What makes you say that?', hint: 'Optional. A few words is plenty.' },
+  np_stopped: { type: 'check', required: true, text: 'What makes grant work hardest for your team?', hint: 'Pick all that sound like you.',
+    options: ['Knowing which ones are worth the time', 'The ones that fit us are invitation-only', 'Starting from zero on every application', 'Not sure what funders want to hear', 'Getting rejected with no reason why', 'Back-to-back deadlines', 'Reporting after we win', 'Too few people to do it all', 'The money comes after we’ve already spent it'],
+    other: 'Something else', otherField: 'np_stopped_other', otherLabel: 'What else?' },
+  np_want: { type: 'check', required: true, max: 3, shuffle: true, text: 'Which of these would help your team most?', hint: 'Pick up to 3.',
+    options: ['A quick way to tell if a grant is worth the time', 'Answers we write once and reuse', 'What funders want to hear, and how reviewers score it', 'A deadline calendar for the whole year', 'Help with reports after an award', 'How to reach funders who don’t take open applications', 'What to do after a no'] },
+  early: { type: 'early' }
+};
+const STEPS = {
+  full: [
+    { name: 'About you', qs: ['who'] },
+    { name: 'Your business', qs: ['kind', 'where'] },
+    { name: 'Grants and you', qs: ['view', 'view_why', 'applied'] },
+    { name: 'What gets in the way', qs: ['stopped'] },
+    { name: 'What would help', qs: ['want'] },
+    { name: 'Two parts of the guide', qs: ['scam', 'fill_in'] },
+    { name: 'The cover and the price', qs: ['cover', 'price'] },
+    { name: 'Programs', qs: ['program', 'gp'] },
+    { name: 'Last one', qs: ['ask', 'early'] }
+  ],
+  short: [
+    { name: 'About you', qs: ['who'] },
+    { name: 'Your business', qs: ['where'] },
+    { name: 'Grants and you', qs: ['view', 'view_why'] },
+    { name: 'What gets in the way', qs: ['stopped'] },
+    { name: 'What would help', qs: ['want'] },
+    { name: 'Programs', qs: ['program', 'gp'] },
+    { name: 'The cover', qs: ['cover', 'early'] }
+  ],
+  // Anyone who picks "I work for a nonprofit" at Q1, from either link
+  nonprofit: [
+    { name: 'About you', qs: ['who'] },
+    { name: 'Your organization', qs: ['np_size', 'where'] },
+    { name: 'Grants and your work', qs: ['np_view', 'np_view_why'] },
+    { name: 'What gets in the way', qs: ['np_stopped'] },
+    { name: 'What would help', qs: ['np_want'] },
+    { name: 'Programs', qs: ['program_np', 'gp_np'] }
+  ]
+};
+const COUNT = { full: '14 questions', short: '8 questions' };
+const ANSWER_KEYS = ['who', 'kind', 'kind_other', 'where', 'view', 'view_why', 'applied', 'stopped', 'stopped_other', 'want', 'scam', 'fill_in', 'cover', 'cover_own', 'price', 'ask',
+  'program', 'program_other', 'gp', 'gp_other', 'program_np', 'program_np_other', 'gp_np', 'gp_np_other',
+  'np_size', 'np_view', 'np_view_why', 'np_stopped', 'np_stopped_other', 'np_want'];
+const STORE = 'gp-survey-2027-v1';
+
+/* ===== Page logic ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const preview = SURVEY_CONFIG.route === 'preview';
+const params = new URLSearchParams(location.search);
+const pickVersion = () => (params.get('v') === 'short' || location.hash === '#short') ? 'short' : 'full';
+const testing = params.get('test') === '1'; // ?test=1 skips the open and close dates and marks rows as test, for the setup check
+const source = testing ? 'test' : ((params.get('from') || 'direct').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24) || 'direct');
+const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+let state;
+function fresh(version) { return { version, path: 'business', source, step: -1, answers: {}, orders: {}, id: newId(), sent: { answers: false, early: false }, email: '', consent: false }; }
+function save() { try { sessionStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function load(version) {
+  try { const s = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (s && s.version === version && s.id) return s; } catch (e) {}
+  return fresh(version);
+}
+function clearStore() { try { sessionStorage.removeItem(STORE); } catch (e) {} }
+
+function orderFor(id) {
+  const q = Q[id];
+  if (!q.shuffle) return q.options;
+  if (!state.orders[id] || state.orders[id].length !== q.options.length) {
+    const rest = q.options.filter(o => o !== q.exclusive);
+    state.orders[id] = shuffle(rest).concat(q.exclusive && q.options.includes(q.exclusive) ? [q.exclusive] : []); save();
+  }
+  return state.orders[id];
+}
+
+function renderQuestion(id) {
+  const q = Q[id];
+  if (q.type === 'text') {
+    return `<div class="q"><label class="q-text" for="f-${id}">${esc(q.text)}</label><p class="q-hint" id="h-${id}">${esc(q.hint || '')}</p>`
+      + `<textarea class="field" id="f-${id}" name="${id}" rows="3" maxlength="1000" aria-describedby="h-${id}"></textarea></div>`;
+  }
+  if (q.type === 'early') {
+    return `<div class="early"><h3>Want an early copy?</h3><p>Leave your email and we’ll send you the 2027 guide before it goes on sale, so you can tell us what you think.</p>`
+      + `<label class="lbl" for="f-email">Email (optional)</label><input class="field" type="email" id="f-email" name="email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="consent-note">`
+      + `<label class="opt"><input type="checkbox" id="f-consent" name="consent" aria-describedby="consent-note"><span>Yes, email me the early copy.</span></label>`
+      + `<p class="consent" id="consent-note">We’ll use your email only for the early copy and one follow-up asking what you thought. It’s stored apart from your answers, and we won’t add you to any mailing list.</p></div>`;
+  }
+  const type = q.type === 'check' ? 'checkbox' : 'radio';
+  const opts = orderFor(id).map(o => `<label class="opt"><input type="${type}" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label>`);
+  if (q.other) {
+    opts.push(`<label class="opt"><input type="${type}" name="${id}" value="${esc(q.other)}" data-other="${q.otherField}"><span>${esc(q.other)}</span></label>`
+      + `<div class="other-wrap hide" id="w-${q.otherField}"><label for="f-${q.otherField}">${esc(q.otherLabel)}</label><input class="field" type="text" id="f-${q.otherField}" name="${q.otherField}" maxlength="300"></div>`);
+  }
+  return `<fieldset class="q" id="q-${id}" aria-describedby="h-${id}"><legend class="q-text">${esc(q.text)}</legend>`
+    + `<p class="q-hint" id="h-${id}" aria-live="polite">${esc(q.hint || '')}</p><div class="opts">${opts.join('')}</div></fieldset>`
+    + (q.required ? `<p class="sv-error" id="e-${id}" role="alert"></p>` : '');
+}
+
+function restore(id) {
+  const q = Q[id], a = state.answers;
+  if (q.type === 'text') { const el = $('f-' + id); if (el) el.value = a[id] || ''; return; }
+  if (q.type === 'early') { $('f-email').value = state.email || ''; $('f-consent').checked = !!state.consent; return; }
+  const vals = [].concat(a[id] || []);
+  document.querySelectorAll(`input[name="${id}"]`).forEach(inp => { inp.checked = vals.includes(inp.value); });
+  if (q.other) { $('f-' + q.otherField).value = a[q.otherField] || ''; toggleOther(id); }
+  if (q.max) applyMax(id);
+}
+
+function collect(id) {
+  const q = Q[id], a = state.answers;
+  if (q.type === 'text') { const el = $('f-' + id); if (el) a[id] = el.value.trim(); return; }
+  if (q.type === 'early') { state.email = $('f-email').value.trim(); state.consent = $('f-consent').checked; return; }
+  const checked = [...document.querySelectorAll(`input[name="${id}"]:checked`)].map(i => i.value);
+  a[id] = q.type === 'check' ? checked : (checked[0] || '');
+  if (q.other) a[q.otherField] = checked.includes(q.other) ? $('f-' + q.otherField).value.trim() : '';
+}
+
+function toggleOther(id) {
+  const q = Q[id]; if (!q.other) return;
+  const on = !!document.querySelector(`input[name="${id}"][data-other]:checked`);
+  $('w-' + q.otherField).classList.toggle('hide', !on);
+}
+
+function applyMax(id) {
+  const q = Q[id], boxes = [...document.querySelectorAll(`input[name="${id}"]`)];
+  const n = boxes.filter(b => b.checked).length;
+  boxes.forEach(b => { b.disabled = !b.checked && n >= q.max; });
+  $('h-' + id).textContent = n ? `Pick up to ${q.max}. ${n} picked.` : q.hint;
+}
+
+function steps() { return state.path === 'nonprofit' ? STEPS.nonprofit : STEPS[state.version]; }
+
+function show(view) {
+  $('intro').classList.toggle('hide', view !== 'intro');
+  $('small-head').classList.toggle('hide', view === 'intro');
+  $('survey').classList.toggle('hide', view !== 'step');
+  $('end').classList.toggle('hide', view !== 'end');
+}
+
+function renderStep() {
+  const list = steps(), s = list[state.step], total = list.length, n = state.step + 1;
+  $('prog-step').textContent = `Step ${n} of ${total}`;
+  $('prog-name').textContent = '';
+  const bar = $('bar'); bar.setAttribute('aria-valuemax', total); bar.setAttribute('aria-valuenow', n);
+  $('bar-fill').style.width = (n / total * 100) + '%';
+  $('step-title').textContent = s.name;
+  const body = $('step-body');
+  body.innerHTML = s.qs.map(renderQuestion).join('');
+  body.classList.remove('sv-in'); void body.offsetWidth; body.classList.add('sv-in');
+  s.qs.forEach(restore);
+  $('back').disabled = state.step === 0;
+  $('next').disabled = false; $('next').removeAttribute('aria-busy'); // a new survey in the same tab starts with a live button
+  $('next').textContent = n === total ? 'Send my answers' : 'Next';
+  $('send-error').textContent = '';
+  show('step');
+  $('step-title').focus({ preventScroll: true });
+  $('survey').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+function endScreen(kind, extra) {
+  const label = $('end-label'), h = $('end-h'), body = $('end-body');
+  $('preview-dump').classList.add('hide');
+  if (kind === 'done') {
+    label.textContent = 'Sent'; h.textContent = 'Thanks, that’s everything.';
+    body.innerHTML = (state.path === 'nonprofit'
+      ? '<p>We read every answer, and what you told us shapes what Grant Propel builds for nonprofits.</p>'
+      : '<p>We read every answer, and what you told us goes into the 2027 guide.</p>')
+      + (state.email ? '<p>Your early copy will come to the email you left.</p>' : '');
+  } else if (kind === 'screened') {
+    label.textContent = 'Thank you'; h.textContent = 'Thanks for stopping by.';
+    body.innerHTML = '<p>This round is for people who run a business, are about to open one, or work for a nonprofit, so that’s all we need from you.</p>';
+  } else if (kind === 'closed') {
+    label.textContent = 'Closed'; h.textContent = 'This survey is closed.';
+    body.innerHTML = '<p>It ran from Dec 9 to Dec 23, 2026. Thanks for stopping by.</p>';
+  } else if (kind === 'notyet') {
+    label.textContent = 'Not open yet'; h.textContent = 'This survey opens Wed Dec 9.';
+    body.innerHTML = '<p>Come back then. It stays open to Dec 23.</p>';
+  }
+  if (preview && extra) { $('preview-json').textContent = JSON.stringify(extra, null, 2); $('preview-dump').classList.remove('hide'); }
+  show('end');
+  h.focus({ preventScroll: true });
+  $('end').scrollIntoView({ block: 'start' });
+}
+
+/* ===== Sending ===== */
+function answersPayload(status, joinLists, lastStep) {
+  const F = SURVEY_CONFIG.fields, out = {};
+  const put = (k, v) => { if (F[k]) out[F[k]] = Array.isArray(v) && joinLists ? v.join(' | ') : v; };
+  put('version', state.version); put('source', state.source); put('status', status);
+  put('last_step', lastStep == null ? steps().length : lastStep); put('response_id', state.id);
+  // Only the answers on this person's path go out, so a switch at Q1 never leaves the other path's answers behind.
+  const onPath = new Set();
+  steps().forEach(st => st.qs.forEach(id => { onPath.add(id); if (Q[id].otherField) onPath.add(Q[id].otherField); }));
+  ANSWER_KEYS.forEach(k => { if (onPath.has(k)) put(k, state.answers[k] == null ? '' : state.answers[k]); });
+  Object.keys(Q).forEach(id => { if (Q[id].shuffle && onPath.has(id)) put(id + '_order', (state.orders[id] || []).join(' | ')); });
+  Object.values(F).forEach(col => { if (!(col in out) && col !== F.email && col !== F.consent) out[col] = ''; }); // every column, every time
+  return out;
+}
+function earlyPayload() {
+  const F = SURVEY_CONFIG.fields, out = { [F.email]: state.email, [F.consent]: 'yes' };
+  if (SURVEY_CONFIG.route !== 'google-form') out.source = state.source; // which link group, so early readers can be mixed; never the answers
+  return out;
+}
+
+async function post(kind, data, keepalive) {
+  const route = SURVEY_CONFIG.route;
+  if (route === 'preview') { console.log('[GP survey] preview, nothing sent:', kind, data); return; }
+  if (route === 'sheet') {
+    if (!SURVEY_CONFIG.endpoint) throw new Error('No endpoint set');
+    // Plain-text body on purpose: no CORS preflight, which Apps Script can't answer.
+    const body = JSON.stringify({ kind, data });
+    let res;
+    try {
+      res = await fetch(SURVEY_CONFIG.endpoint, { method: 'POST', body, keepalive: !!keepalive });
+    } catch (err) {
+      // The browser couldn't read Google's reply (CORS on its redirect) or the network dropped. Send once more
+      // without reading the reply: that only throws if the network is really down. The receiver drops repeats
+      // (same response_id and status, or same email), so a double send never makes a second row.
+      await fetch(SURVEY_CONFIG.endpoint, { method: 'POST', mode: 'no-cors', body, keepalive: !!keepalive });
+      return;
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const reply = await res.json().catch(() => ({}));
+    if (reply.ok === false) throw new Error('Refused');
+    return;
+  }
+  if (route === 'google-form') {
+    const url = kind === 'early_copy' ? SURVEY_CONFIG.earlyCopyEndpoint : SURVEY_CONFIG.endpoint;
+    if (!url) throw new Error('No endpoint set');
+    const body = new URLSearchParams();
+    Object.entries(data).forEach(([k, v]) => { [].concat(v).forEach(x => { if (x !== '') body.append(k, x); }); });
+    await fetch(url, { method: 'POST', mode: 'no-cors', body });
+    return;
+  }
+  throw new Error('Unknown route');
+}
+
+// Partial save after each screen, so someone who stops at screen 6 still leaves screens 1 to 5.
+// Sheet route only (a Google Form can't update a row, so partials would pile up there). Never blocks the person.
+function savePartial(stepsDone) {
+  if (SURVEY_CONFIG.route === 'google-form' || $('company-site').value !== '') return;
+  post('answers', answersPayload('partial', true, stepsDone), true)
+    .catch(err => console.warn('[GP survey] partial save failed; the final send still carries everything', err));
+}
+
+async function finish() {
+  const btn = $('next'); btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = 'Sending…';
+  const bot = $('company-site').value !== '';
+  const lists = SURVEY_CONFIG.route !== 'google-form';
+  const sent = { answers: answersPayload('complete', lists) };
+  if (state.email) sent.early_copy = earlyPayload();
+  try {
+    if (!bot && !state.sent.answers) { await post('answers', sent.answers); state.sent.answers = true; save(); }
+    if (!bot && state.email && !state.sent.early) { await post('early_copy', sent.early_copy); state.sent.early = true; save(); }
+    clearStore();
+    endScreen('done', sent);
+  } catch (err) {
+    console.error('[GP survey] send failed', err);
+    $('send-error').textContent = state.sent.answers
+      ? 'Your answers arrived, but your email didn’t. Check your connection and press the button again.'
+      : 'That didn’t send. Check your connection and press the button again.';
+    btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Send my answers';
+  }
+}
+
+/* ===== Moving through the steps ===== */
+function validate() {
+  const s = steps()[state.step];
+  // Every pick-one and pick-several question is required. Check them all first so each unanswered one shows its message.
+  // A pick-several answer is an array, so it needs a length check (an empty array is still "truthy").
+  let firstMissing = null;
+  for (const id of s.qs) {
+    const q = Q[id];
+    if (!q.required) continue;
+    const a = state.answers[id];
+    if (Array.isArray(a) ? a.length === 0 : !a) {
+      $('e-' + id).textContent = q.type === 'check' ? 'Pick at least one to keep going.' : 'Pick one of these to keep going.';
+      if (!firstMissing) firstMissing = id;
+    }
+  }
+  if (firstMissing) { document.querySelector(`input[name="${firstMissing}"]`).focus(); return false; }
+  for (const id of s.qs) {
+    const q = Q[id];
+    if (q.type === 'early') {
+      const email = $('f-email');
+      if (state.email && !email.checkValidity()) { $('send-error').textContent = 'That email doesn’t look right. Fix it, or clear it to skip the early copy.'; email.focus(); return false; }
+      if (state.email && !state.consent) { $('send-error').textContent = 'Tick the box so we can send the early copy, or clear your email.'; $('f-consent').focus(); return false; }
+      if (!state.email && state.consent) { $('send-error').textContent = 'Add your email, or untick the box.'; email.focus(); return false; }
+    }
+  }
+  return true;
+}
+
+function next() {
+  steps()[state.step].qs.forEach(collect); save();
+  $('send-error').textContent = '';
+  if (!validate()) return;
+  const sv = Q.who.screenOut;
+  if (state.step === 0) state.path = Q.who.branch[state.answers.who] || 'business';
+  if (state.step === 0 && sv.includes(state.answers.who)) {
+    const data = answersPayload('screened', SURVEY_CONFIG.route !== 'google-form', 1);
+    if (!$('company-site').value) post('answers', data).catch(err => console.error('[GP survey] screened send failed', err));
+    clearStore(); endScreen('screened', { answers: data }); return;
+  }
+  if (state.step === steps().length - 1) { finish(); return; }
+  savePartial(state.step + 1);
+  state.step++; save(); renderStep();
+}
+function back() { steps()[state.step].qs.forEach(collect); if (state.step > 0) { state.step--; save(); renderStep(); } }
+
+function start(version) {
+  state = load(version);
+  $('fact-count').textContent = COUNT[version];
+  if (!preview && !testing) {
+    const now = Date.now();
+    if (now < Date.parse(SURVEY_CONFIG.opens)) { endScreen('notyet'); return; }
+    if (now > Date.parse(SURVEY_CONFIG.closes)) { endScreen('closed'); return; }
+  }
+  if (state.step >= 0) renderStep(); else show('intro');
+}
+
+/* Events */
+$('start').addEventListener('click', () => { state.step = 0; save(); renderStep(); });
+$('survey').addEventListener('submit', e => { e.preventDefault(); next(); });
+$('back').addEventListener('click', back);
+$('survey').addEventListener('change', e => {
+  const t = e.target, id = t.name, q = Q[id];
+  if (!q) return;
+  if (q.required && $('e-' + id)) $('e-' + id).textContent = '';
+  if (q.exclusive && t.checked) {
+    document.querySelectorAll(`input[name="${id}"]`).forEach(b => {
+      if (t.value === q.exclusive ? b !== t : b.value === q.exclusive) b.checked = false;
+    });
+  }
+  if (q.other) toggleOther(id);
+  if (q.max) applyMax(id);
+});
+if (preview) {
+  $('review-bar').classList.remove('hide');
+  $('restart').addEventListener('click', () => { clearStore(); start(pickVersion()); window.scrollTo(0, 0); });
+}
+window.addEventListener('hashchange', () => { if (location.hash === '#short' || location.hash === '#full') { clearStore(); start(pickVersion()); window.scrollTo(0, 0); } });
+start(pickVersion());
+}
+</script>
+</body>
+</html>

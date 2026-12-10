@@ -5,6 +5,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("public");
 
   return {
+    // src/survey/index.html is a self-contained page (own CSS and script). Emit .html files verbatim, no Liquid pass.
+    htmlTemplateEngine: false,
     dir: {
       input: "src",
       includes: "_includes",
