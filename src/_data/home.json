@@ -1,5 +1,5 @@
 {
-  "showResources": true,
+  "showResources": false,
   "navLinks": [
     { "label": "Home", "href": "#top" },
     { "label": "Resources", "href": "#resources", "id": "resources" }
@@ -38,9 +38,9 @@
     { "icon": "icon-globe", "title": "We check before we send.", "body": "Deadlines and eligibility are confirmed against the funder’s own source before an opportunity goes out." }
   ],
   "socials": [
-    { "label": "Facebook", "href": "https://www.facebook.com/", "icon": "social-facebook" },
-    { "label": "Instagram", "href": "https://www.instagram.com/", "icon": "social-instagram" },
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/", "icon": "social-linkedin" }
+    { "label": "Facebook", "href": "https://www.facebook.com/profile.php?id=61580592621414", "icon": "social-facebook" },
+    { "label": "Instagram", "href": "https://www.instagram.com/grantpropel/", "icon": "social-instagram" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/company/grant-propel/home/", "icon": "social-linkedin" }
   ],
   "states": [
     "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware",
