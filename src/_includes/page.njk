@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#051915">
+<title>{{ title }}</title>
+{% if redirectTo %}<meta http-equiv="refresh" content="0; url={{ redirectTo }}">
+<link rel="canonical" href="{{ site.url }}{{ redirectTo }}">
+{% else %}{% include "social-meta.njk" %}{% endif %}{% if noindex %}
+<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/Poppins-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/pages.css">
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="M6yi4aW6XnpCejR8ztJAEQ" async></script>
+</head>
+<body class="subpage">
+<header class="subnav">
+  <a href="/" class="subnav__logo" aria-label="Grant Propel home"><img src="/img/logo.svg" width="238" height="34" alt="Grant Propel"></a>
+  <a href="/#signup" class="btn btn--ghost AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-nav">Send me grants</a>
+</header>
+<main>
+{{ content | safe }}
+</main>
+<footer class="subfooter">
+  <p>© {{ "now" | year }} Grant Propel. All rights reserved.
+    <a href="mailto:hello@grantpropel.com">hello@grantpropel.com</a>
+    <a href="/policy/">Privacy Policy</a></p>
+</footer>
+</body>
+</html>

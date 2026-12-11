@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#051915">
+<title>{{ title }}</title>
+{% include "social-meta.njk" %}
+<link rel="preload" href="/fonts/Poppins-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Poppins-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/css/home.css">
+<script>
+  (function () {
+    function fit() {
+      var w = document.documentElement.clientWidth || window.innerWidth;
+      // Scale the 1440px artboard to the full window width so the page breaks always reach both edges.
+      var z = w >= 1280 ? w / 1440 : 1;
+      document.documentElement.style.setProperty('--artboard-zoom', String(z));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="M6yi4aW6XnpCejR8ztJAEQ" async></script>
+</head>
+<body>
+{{ content | safe }}
+<script src="/js/home.js" defer></script>
+</body>
+</html>

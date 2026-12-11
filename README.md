@@ -1,12 +1,25 @@
-# React + Vite
+# Grant Propel Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Static site built with [Eleventy](https://www.11ty.dev/).
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `src/index.njk` — homepage content (sections, in order)
+- `src/_data/home.json` — homepage copy lists (features, audiences, differences, states, nav links) and the `showResources` toggle (`true`/`false`) that shows or hides the Resources nav links and section
+- `src/_includes/home.njk` — homepage HTML shell (meta/OG tags, fonts, scripts)
+- `src/_includes/signup.njk` — signup form partial (used twice on the homepage)
+- `src/_includes/page.njk` — shell for secondary pages (`404`, `policy`, `privacy`)
+- `src/css/home.css` — homepage styles, including the hero eclipse animation; `pages.css` — secondary pages
+- `src/css/guide.css` — guide and survey pages (not part of the homepage)
+- `src/js/home.js` — smooth scroll, org toggle, state select, signup submit
+- `src/home/` — homepage fonts, images, favicon and OG image (copied to the site root)
+- `src/survey/` — self-contained survey page
+- `docs/signup-backend.md` — what the backend needs to accept from the new signup form
 
-## Expanding the ESLint configuration
+## Commands
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run serve   # local dev server with live reload
+npm run build   # build to _site/
+```

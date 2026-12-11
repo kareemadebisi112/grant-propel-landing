@@ -1,0 +1,182 @@
+---
+layout: home.njk
+title: Grant Propel - Funding that takes you further
+description: Grant Propel sends small businesses and nonprofits grant opportunities worth a real look, with eligibility details and deadlines laid out plainly.
+---
+{%- macro shaped(variant, src, alt, cls) -%}
+{%- set team = (variant == "team") -%}
+<svg class="shaped-photo {{ cls }}" viewBox="0 0 {{ 564 if team else 591 }} {{ 564 if team else 287 }}" width="{{ 564 if team else 591 }}" height="{{ 564 if team else 287 }}" role="img" aria-label="{{ alt }}" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <clipPath id="clip-{{ src }}">
+      {%- if team %}<path d="M10 0H484C528.18 0 564 35.82 564 80V554C564 559.52 559.52 564 554 564H80C35.82 564 0 528.18 0 484V10C0 4.48 4.48 0 10 0Z"/>
+      {%- else %}<path d="M0 267V20C0 8.95 8.95 0 20 0H571C582.05 0 591 8.95 591 20V180.74C591 191.79 582.05 200.74 571 200.74H530.5C519.45 200.74 510.5 209.7 510.5 220.74V267C510.5 278.05 501.55 287 490.5 287H20C8.95 287 0 278.05 0 267Z"/>{% endif -%}
+    </clipPath>
+  </defs>
+  <image href="/img/photos/{{ src }}.jpg" width="{{ 564 if team else 591 }}" height="{{ 564 if team else 287 }}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-{{ src }})" loading="lazy"/>
+</svg>
+{%- endmacro -%}
+<div class="page{{ ' page--no-resources' if not home.showResources }}">
+  <div class="decor" aria-hidden="true">
+    <div class="bleed bleed--hero"></div>
+    <div class="bleed bleed--hero-left"></div>
+    <div class="bleed bleed--gray"></div>
+    <div class="bleed bleed--purpose-left"></div>
+    <div class="bleed bleed--footer"></div>
+    <div class="decor__stage">
+      <img src="/img/decor/hero-decor.svg" class="decor__item" style="top: 0" width="1440" height="1432" alt="">
+      <img src="/img/decor/inbox-decor.svg" class="decor__item" style="top: 1739px" width="1440" height="893" alt="">
+      <img src="/img/decor/why-decor.svg" class="decor__item decor__item--why" style="top: 2833px" width="1440" height="1579" alt="">
+      <img src="/img/decor/purpose-decor.svg" class="decor__item decor__item--purpose" style="top: 4460px" width="1440" height="850" alt="">
+    </div>
+  </div>
+
+  <main class="content">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="eclipse" aria-hidden="true">
+        <span class="eclipse__ring eclipse__ring--outer"></span>
+        <span class="eclipse__ring eclipse__ring--inner"></span>
+        <span class="eclipse__glow"></span>
+      </div>
+      <header class="nav">
+        <a href="#top" class="nav__logo" aria-label="Grant Propel home"><img src="/img/logo.svg" width="238" height="34" alt="Grant Propel"></a>
+        <nav class="nav__links" aria-label="Primary">
+          {%- for l in home.navLinks %}{% if l.id != "resources" or home.showResources %}
+          <a href="{{ l.href }}">{{ l.label }}</a>
+          {%- endif %}{% endfor %}
+        </nav>
+        <a href="#signup" class="btn btn--ghost nav__cta AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-nav" data-focus="input[type=email]">Send me grants</a>
+      </header>
+      <div class="hero__inner container">
+        <h1 class="hero__title reveal" style="--d: .1s">Funding that <br class="br-desktop">takes you further.</h1>
+        <p class="hero__lead reveal" style="--d: .25s">Grant Propel sends small businesses and nonprofits grant opportunities worth a real look, with the eligibility details and deadlines laid out plainly, so you can decide what’s worth your time before you start writing.</p>
+        <a href="#hero-signup" class="btn btn--white hero__cta reveal AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-hero" style="--d: .4s" data-focus="input[type=email]">Start Your Free Grant Discovery Trial</a>
+        <div class="reveal" style="--d: .55s">
+          {%- set variant = "center" %}{% set formId = "hero-signup" %}{% include "signup.njk" %}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="problem" aria-labelledby="problem-title">
+      <div class="container problem__inner">
+        <div class="problem__text">
+          <p class="eyebrow">The problem</p>
+          <h2 class="h2" id="problem-title">Finding grants is the <br class="br-desktop">easy part.</h2>
+          <p class="body problem__p1">There are plenty of places to find a list of grants. What’s harder is knowing which ones you actually qualify for, which ones are realistic for an organization your size, and which ones will cost you twenty hours of writing for an application that closes without you knowing.</p>
+          <p class="problem__focus">That’s the part we focus on.</p>
+          <p class="body problem__p2">Grant Propel looks at eligibility, fit, and timing before an opportunity reaches you, so more of your time goes into applications that fit your organization.</p>
+        </div>
+        {{ shaped("team", "team", "A small team celebrating together with balloons in their office", "problem__photo") }}
+      </div>
+    </section>
+
+    <!-- INBOX -->
+    <section class="inbox" aria-labelledby="inbox-title">
+      <div class="container inbox__inner">
+        <p class="eyebrow eyebrow--center">What you get</p>
+        <h2 class="h2 center" id="inbox-title">What lands in your inbox.</h2>
+        <p class="body center inbox__sub">Free, for small businesses and nonprofits.</p>
+        <ul class="features">
+          {%- for f in home.features %}
+          <li class="feature">
+            <span class="icon-box icon-box--75"><img src="/img/icons/{{ f.icon }}.svg" width="75" height="75" alt=""></span>
+            <h3 class="feature__title">{{ f.title }}</h3>
+            <p class="feature__body">{{ f.body }}</p>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section class="audience" aria-labelledby="audience-title">
+      <div class="container">
+        <p class="eyebrow">Who it’s for</p>
+        <h2 class="h2" id="audience-title">Built for builders.</h2>
+        <p class="body audience__sub">For the people running organizations without a grants department behind them.</p>
+        <div class="audience__grid">
+          {%- for a in home.audiences %}
+          <article class="audience-card">
+            <div class="audience-card__media">
+              {{ shaped("card", a.photo, a.photoAlt, "") }}
+              <img class="audience-card__badge" src="/img/icons/{{ a.badge }}.svg" width="65" height="65" alt="">
+            </div>
+            <h3 class="audience-card__title">{{ a.title }}</h3>
+            <p class="body audience-card__body">{{ a.body }}</p>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFFERENCE -->
+    <section class="difference" aria-labelledby="difference-title">
+      <div class="container difference__inner">
+        <p class="eyebrow eyebrow--center">Why we’re different</p>
+        <h2 class="h2 h2--light center" id="difference-title">More than a database.</h2>
+        <p class="body body--light center difference__sub">Other tools hand you a search bar and wish you luck.</p>
+        <ul class="diff-cards">
+          {%- for d in home.differences %}
+          <li class="diff-card{{ ' diff-card--featured' if loop.index == 2 }}">
+            <span class="icon-box icon-box--65"><img src="/img/icons/{{ d.icon }}.svg" width="65" height="65" alt=""></span>
+            <h3 class="diff-card__title">{{ d.title }}</h3>
+            <p class="body body--light diff-card__body">{{ d.body }}</p>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    {%- if home.showResources %}
+    <!-- RESOURCES -->
+    <section class="resources" id="resources" aria-labelledby="resources-title">
+      <div class="container resources__inner">
+        <p class="eyebrow eyebrow--center">Resources</p>
+        <h2 class="h2 center" id="resources-title">Go deeper on your own time.</h2>
+        <p class="body center resources__p">Step-by-step guides for small businesses and nonprofits, covering how to judge fit, prepare your documents, and write an application that holds up to review.</p>
+        <a class="btn btn--dark resources__btn AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-resources" href="/resources">Browse resources →</a>
+      </div>
+    </section>
+    {%- endif %}
+
+    <!-- PURPOSE -->
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="container purpose__inner">
+        <p class="eyebrow eyebrow--center">Our Purpose</p>
+        <h2 class="h2 h2--tight center" id="purpose-title">Doors shouldn’t be closed to <br class="br-desktop">people doing the work.</h2>
+        <p class="body center purpose__p">Grant Propel was created to change who gets seen, supported, and funded. Too many qualified organizations miss out on money they’re eligible for because the information is scattered, the language is dense, and nobody told them where to look.</p>
+      </div>
+    </section>
+
+    <!-- GET STARTED -->
+    <section class="get-started" aria-labelledby="get-started-title">
+      <div class="get-started__inner">
+        <div class="get-started__text">
+          <p class="eyebrow">Get started</p>
+          <h2 class="h2 h2--tight h2--light" id="get-started-title">Get the next opportunity <br class="br-desktop">in your inbox.</h2>
+          <p class="body body--light get-started__p">Tell us whether you run a small business or a nonprofit, and we’ll send grants and guidance that fit your type of organization.</p>
+        </div>
+        {%- set variant = "left" %}{% set formId = "signup" %}{% include "signup.njk" %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__bar">
+      <a href="#top" class="footer__logo" aria-label="Grant Propel home"><img src="/img/logo.svg" width="238" height="34" alt="Grant Propel"></a>
+      <nav class="footer__links" aria-label="Footer">
+        {%- for l in home.navLinks %}{% if l.id != "resources" or home.showResources %}
+        <a href="{{ l.href }}">{{ l.label }}</a>
+        {%- endif %}{% endfor %}
+        <a href="/policy/">Privacy Policy</a>
+      </nav>
+      <ul class="footer__social">
+        {%- for s in home.socials %}
+        <li><a href="{{ s.href }}" target="_blank" rel="noreferrer" aria-label="{{ s.label }}"><img src="/img/icons/{{ s.icon }}.svg" width="44" height="44" alt=""></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <p class="footer__copy">© {{ "now" | year }} Grant Propel. All rights reserved. <a href="mailto:hello@grantpropel.com">hello@grantpropel.com</a></p>
+  </footer>
+</div>

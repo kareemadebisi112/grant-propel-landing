@@ -1,0 +1,50 @@
+/* Shared shell for secondary pages (404, privacy policy). Tokens come from home.css. */
+body.subpage { background: var(--white); }
+
+.subnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px max(20px, calc((100vw - 1216px) / 2));
+  background: var(--ink);
+}
+.subnav__logo img { width: 200px; height: auto; }
+
+.subfooter {
+  padding: 36px 20px;
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+  font-size: 15px;
+}
+.subfooter a { margin-left: 16px; text-decoration: underline; text-underline-offset: 3px; }
+.subfooter a:hover { color: var(--green); }
+
+/* 404 + redirect */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 24px 140px;
+  background: var(--ink);
+  border-bottom-left-radius: 120px;
+  text-align: center;
+  color: var(--white);
+}
+.not-found-code { font-size: 16px; font-weight: 500; letter-spacing: .1em; color: var(--green); }
+.not-found h1 { margin-top: 8px; font-size: clamp(36px, 6vw, 64px); line-height: 1.2; font-weight: 500; color: var(--white); }
+.not-found-sub { margin-top: 16px; max-width: 480px; color: rgba(255,255,255,.8); }
+.not-found-sub a { color: var(--green); text-decoration: underline; }
+.not-found .btn { margin-top: 32px; }
+
+/* Privacy policy */
+.policy { padding: 72px 24px 96px; }
+.policy-inner { max-width: 760px; margin: 0 auto; }
+.policy h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.3; font-weight: 500; color: var(--heading); }
+.policy-effective { margin-top: 12px; color: var(--text); }
+.policy h2 { margin-top: 48px; font-size: 26px; line-height: 34px; font-weight: 500; color: var(--heading); }
+.policy h3 { margin-top: 28px; font-size: 18px; line-height: 27px; font-weight: 500; color: var(--heading); }
+.policy p, .policy li { margin-top: 12px; font-size: 17px; line-height: 27px; color: var(--text); }
+.policy ul { list-style: disc; padding-left: 24px; }
+.policy a { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
