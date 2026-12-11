@@ -24,8 +24,7 @@
   (function () {
     function fit() {
       var w = document.documentElement.clientWidth || window.innerWidth;
-      // Scale the 1440px artboard to the full window width so the curved section breaks always reach the edges.
-      var z = w >= 1280 ? w / 1440 : 1;
+      var z = w >= 1280 ? Math.min(w, 1920) / 1440 : 1;
       document.documentElement.style.setProperty('--artboard-zoom', String(z));
     }
     fit();
