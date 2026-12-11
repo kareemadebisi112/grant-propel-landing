@@ -22,9 +22,17 @@
 <link rel="stylesheet" href="/css/home.css">
 <script>
   (function () {
+    // Browser zoom-out level (<1), estimated from the window's outer width (unaffected by zoom in Chromium/Safari)
+    // against its CSS width (which grows as you zoom out). 1 when unknown, zoomed in, or inside a frame.
+    function zoomOut() {
+      if (window.top !== window.self || !window.outerWidth || !window.innerWidth) return 1;
+      var r = window.outerWidth / window.innerWidth;
+      return r < 0.97 ? Math.max(r, 0.25) : 1;
+    }
     function fit() {
       var w = document.documentElement.clientWidth || window.innerWidth;
-      var z = w >= 1280 ? Math.min(w, 1920) / 1440 : 1;
+      // Fill the window up to 1920px, measured at 100% zoom, so zooming out shrinks text and details.
+      var z = w >= 1280 ? Math.min(w * zoomOut(), 1920) / 1440 : 1;
       document.documentElement.style.setProperty('--artboard-zoom', String(z));
     }
     fit();
