@@ -988,20 +988,11 @@ input {
    the pinned decorative layer is replaced by equivalent section backgrounds.
    ========================================================================== */
 
-/* Desktop: the artboard scales with the viewport (1280–1920px) so the layout,
-   curves and type stay in exact proportion. Beyond 1920px (big screens, or when
-   zoomed out) the page stays a centred 1920px column on a dark ground, because the
-   curved section breaks can't be continued past the artboard's edges. */
+/* Desktop: the artboard scales with the viewport (1280px and up) so the layout,
+   curves and type stay in exact proportion and the page breaks reach both edges. */
 @media (min-width: 1280px) {
-  body {
-    background: var(--ink);
-  }
-
   .page {
     zoom: var(--artboard-zoom, 1);
-    max-width: 1440px; /* artboard units: 1920px on screen at the maximum zoom */
-    margin: 0 auto;
-    background: var(--white);
   }
 }
 
