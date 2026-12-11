@@ -1596,3 +1596,42 @@ html {
     animation: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Resources hidden (home.json: showResources=false). The desktop artboard pins
+   its decoration at fixed offsets, so everything below the removed 460px
+   Resources section is moved up by the same amount.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1280px) {
+  .page--no-resources .decor__stage {
+    height: 5105px;
+  }
+
+  .page--no-resources .bleed--gray {
+    height: 412px;
+  }
+
+  .page--no-resources .decor__item--why {
+    clip-path: inset(0 0 460px 0);
+  }
+
+  .page--no-resources .decor__item--purpose {
+    top: 4000px !important;
+  }
+
+  .page--no-resources .bleed--purpose-left {
+    top: 4465px;
+  }
+
+  .page--no-resources .bleed--footer {
+    top: 4691px;
+  }
+}
+
+/* Centre the footer links whatever their number (Resources can be toggled off). */
+@media (min-width: 1280px) {
+  .footer__links {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

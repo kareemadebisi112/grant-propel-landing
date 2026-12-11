@@ -15,7 +15,7 @@ description: Grant Propel sends small businesses and nonprofits grant opportunit
   <image href="/img/photos/{{ src }}.jpg" width="{{ 564 if team else 591 }}" height="{{ 564 if team else 287 }}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-{{ src }})" loading="lazy"/>
 </svg>
 {%- endmacro -%}
-<div class="page">
+<div class="page{{ ' page--no-resources' if not home.showResources }}">
   <div class="decor" aria-hidden="true">
     <div class="bleed bleed--hero"></div>
     <div class="bleed bleed--hero-left"></div>
@@ -25,8 +25,8 @@ description: Grant Propel sends small businesses and nonprofits grant opportunit
     <div class="decor__stage">
       <img src="/img/decor/hero-decor.svg" class="decor__item" style="top: 0" width="1440" height="1432" alt="">
       <img src="/img/decor/inbox-decor.svg" class="decor__item" style="top: 1739px" width="1440" height="893" alt="" loading="lazy">
-      <img src="/img/decor/why-decor.svg" class="decor__item" style="top: 2833px" width="1440" height="1579" alt="" loading="lazy">
-      <img src="/img/decor/purpose-decor.svg" class="decor__item" style="top: 4460px" width="1440" height="850" alt="" loading="lazy">
+      <img src="/img/decor/why-decor.svg" class="decor__item decor__item--why" style="top: 2833px" width="1440" height="1579" alt="" loading="lazy">
+      <img src="/img/decor/purpose-decor.svg" class="decor__item decor__item--purpose" style="top: 4460px" width="1440" height="850" alt="" loading="lazy">
     </div>
   </div>
 
