@@ -1,0 +1,28 @@
+{# Signup form. Usage: {% set variant = "center" %}{% set formId = "hero-signup" %}{% include "signup.njk" %} #}
+<form class="signup signup--{{ variant }}" id="{{ formId }}" data-signup data-source="{{ formId }}" novalidate>
+  <div class="signup__row">
+    <div class="toggle glass" role="radiogroup" aria-label="Organization type" data-active="0" data-org-toggle>
+      <span class="toggle__pill" aria-hidden="true"></span>
+      {%- for o in home.orgTypes %}
+      <button type="button" role="radio" data-value="{{ o.value }}" aria-checked="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" class="toggle__option{{ ' is-active' if loop.first }}">{{ o.label }}</button>
+      {%- endfor %}
+    </div>
+    <div class="select" data-state-select>
+      <button type="button" class="select__button glass" aria-haspopup="listbox" aria-expanded="false" aria-label="State: Texas">
+        <span class="select__value">Texas</span>
+        <svg class="select__chevron" width="12" height="7" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="select__list" role="listbox" aria-label="State" tabindex="-1" hidden>
+        {%- for s in home.states %}
+        <li role="option" class="select__option" aria-selected="{{ 'true' if s == 'Texas' else 'false' }}">{{ s }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="signup__email">
+    <label for="{{ formId }}-email" class="sr-only">Email address</label>
+    <input id="{{ formId }}-email" class="signup__input glass" type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Enter your email address" aria-describedby="{{ formId }}-helper">
+    <button class="btn btn--white signup__submit AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-{{ formId }}" type="submit">Send me grants</button>
+  </div>
+  <p id="{{ formId }}-helper" class="signup__helper is-idle" aria-live="polite" data-helper>Free. Opportunities and guidance for your type of organization, delivered by email.</p>
+</form>
