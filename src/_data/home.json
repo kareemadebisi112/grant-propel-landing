@@ -1,0 +1,54 @@
+{
+  "showResources": false,
+  "navLinks": [
+    { "label": "Home", "href": "#top" },
+    { "label": "Resources", "href": "#resources", "id": "resources" }
+  ],
+  "orgTypes": [
+    { "value": "small_business", "label": "Small business" },
+    { "value": "nonprofit", "label": "Nonprofit" }
+  ],
+  "features": [
+    { "icon": "icon-search", "title": "Opportunities worth a look.", "body": "Grants open to organizations like yours, not every listing we can find." },
+    { "icon": "icon-clipboard", "title": "Eligibility in plain language.", "body": "Who can apply, who can’t, and the fine print that usually disqualifies people." },
+    { "icon": "icon-calendar", "title": "Deadlines with runway.", "body": "Enough notice to prepare an application, not just enough to panic." },
+    { "icon": "icon-book", "title": "Guidance on applying.", "body": "Practical breakdowns of what reviewers look for and how applications get scored." }
+  ],
+  "audiences": [
+    {
+      "id": "nonprofit",
+      "title": "Nonprofits",
+      "body": "Grants open to nonprofits like yours, with the detail you need to judge fit before you commit staff time to an application.",
+      "photo": "nonprofits",
+      "photoAlt": "Three volunteers packing grocery bags at a community food drive",
+      "badge": "badge-heart"
+    },
+    {
+      "id": "small-business",
+      "title": "Small Businesses",
+      "body": "Grants open to for-profit businesses like yours, with the eligibility details laid out so you can judge fit quickly.",
+      "photo": "small-business",
+      "photoAlt": "A smiling bakery owner in an apron standing behind his counter",
+      "badge": "badge-store"
+    }
+  ],
+  "differences": [
+    { "icon": "icon-handshake", "title": "We explain the fine print.", "body": "Eligibility rules written in plain language, so you know where you stand before you apply." },
+    { "icon": "icon-growth", "title": "We tell you when to pass.", "body": "Some grants aren’t worth the hours. We’d rather say so than send you after them." },
+    { "icon": "icon-globe", "title": "We check before we send.", "body": "Deadlines and eligibility are confirmed against the funder’s own source before an opportunity goes out." }
+  ],
+  "socials": [
+    { "label": "Facebook", "href": "https://www.facebook.com/profile.php?id=61580592621414", "icon": "social-facebook" },
+    { "label": "Instagram", "href": "https://www.instagram.com/grantpropel/", "icon": "social-instagram" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/company/grant-propel/home/", "icon": "social-linkedin" }
+  ],
+  "states": [
+    "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware",
+    "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa",
+    "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota",
+    "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey",
+    "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon",
+    "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah",
+    "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"
+  ]
+}
