@@ -41,9 +41,9 @@ description: Grant Propel sends small businesses and nonprofits grant opportunit
       <header class="nav">
         <a href="#top" class="nav__logo" aria-label="Grant Propel home"><img src="/img/logo.svg" width="238" height="34" alt="Grant Propel"></a>
         <nav class="nav__links" aria-label="Primary">
-          {%- for l in home.navLinks %}
+          {%- for l in home.navLinks %}{% if l.id != "resources" or home.showResources %}
           <a href="{{ l.href }}">{{ l.label }}</a>
-          {%- endfor %}
+          {%- endif %}{% endfor %}
         </nav>
         <a href="#signup" class="btn btn--ghost nav__cta AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-nav" data-focus="input[type=email]">Send me grants</a>
       </header>
@@ -128,6 +128,7 @@ description: Grant Propel sends small businesses and nonprofits grant opportunit
       </div>
     </section>
 
+    {%- if home.showResources %}
     <!-- RESOURCES -->
     <section class="resources" id="resources" aria-labelledby="resources-title">
       <div class="container resources__inner">
@@ -137,6 +138,7 @@ description: Grant Propel sends small businesses and nonprofits grant opportunit
         <a class="btn btn--dark resources__btn AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-resources" href="/resources">Browse resources →</a>
       </div>
     </section>
+    {%- endif %}
 
     <!-- PURPOSE -->
     <section class="purpose" aria-labelledby="purpose-title">
@@ -164,9 +166,9 @@ description: Grant Propel sends small businesses and nonprofits grant opportunit
     <div class="footer__bar">
       <a href="#top" class="footer__logo" aria-label="Grant Propel home"><img src="/img/logo.svg" width="238" height="34" alt="Grant Propel"></a>
       <nav class="footer__links" aria-label="Footer">
-        {%- for l in home.navLinks %}
+        {%- for l in home.navLinks %}{% if l.id != "resources" or home.showResources %}
         <a href="{{ l.href }}">{{ l.label }}</a>
-        {%- endfor %}
+        {%- endif %}{% endfor %}
         <a href="/policy/">Privacy Policy</a>
       </nav>
       <ul class="footer__social">

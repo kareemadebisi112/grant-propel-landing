@@ -1,7 +1,8 @@
 {
+  "showResources": true,
   "navLinks": [
     { "label": "Home", "href": "#top" },
-    { "label": "Resources", "href": "#resources" }
+    { "label": "Resources", "href": "#resources", "id": "resources" }
   ],
   "orgTypes": [
     { "value": "small_business", "label": "Small business" },

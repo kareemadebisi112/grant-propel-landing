@@ -5,7 +5,7 @@ Static site built with [Eleventy](https://www.11ty.dev/).
 ## Structure
 
 - `src/index.njk` — homepage content (sections, in order)
-- `src/_data/home.json` — homepage copy lists: features, audiences, differences, states, nav links
+- `src/_data/home.json` — homepage copy lists (features, audiences, differences, states, nav links) and the `showResources` toggle (`true`/`false`) that shows or hides the Resources nav links and section
 - `src/_includes/home.njk` — homepage HTML shell (meta/OG tags, fonts, scripts)
 - `src/_includes/signup.njk` — signup form partial (used twice on the homepage)
 - `src/_includes/page.njk` — shell for secondary pages (`404`, `policy`, `privacy`)
