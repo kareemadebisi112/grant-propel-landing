@@ -988,8 +988,8 @@ input {
    the pinned decorative layer is replaced by equivalent section backgrounds.
    ========================================================================== */
 
-/* Desktop: the artboard scales with the viewport (1280–1920px) so the layout,
-   curves and type stay in exact proportion. Beyond 1920px it stays centred. */
+/* Desktop: the artboard scales with the viewport (1280px and up) so the layout,
+   curves and type stay in exact proportion at every width. */
 @media (min-width: 1280px) {
   .page {
     zoom: var(--artboard-zoom, 1);
@@ -1632,6 +1632,16 @@ html {
 @media (min-width: 1280px) {
   .footer__links {
     left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Size the header link box to its links (Resources can be toggled off), centred on the artboard. */
+@media (min-width: 1280px) {
+  .nav__links {
+    left: 720px;
+    width: auto;
+    padding: 2px 35px 0;
     transform: translateX(-50%);
   }
 }
