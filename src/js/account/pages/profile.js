@@ -44,6 +44,11 @@ export async function init({ account }) {
   ["location_city", "organization_name", "years_in_operation", "annual_revenue_range", "employee_count_range", "tax_exempt_status"].forEach((n) => fill(n, p[n]));
   fill("location_state", p.location_state);
   if (p.org_type) { const r = form.querySelector(`input[name=org_type][value="${p.org_type}"]`); if (r) r.checked = true; }
+  // The checkboxes manage their own keys; anything else saved on the profile (for example certifications) is kept as it is.
+  const demoBoxes = $$("input[name=demographics]", form);
+  const demoKeys = demoBoxes.map((b) => b.value);
+  const demographics = p.demographics && typeof p.demographics === "object" ? p.demographics : {};
+  demoBoxes.forEach((b) => { b.checked = demographics[b.value] === true; });
   sectors = Array.isArray(p.sectors) ? p.sectors.slice() : [];
   paintSectors();
   showState(p.is_complete, p.missing_fields);
@@ -67,6 +72,10 @@ export async function init({ account }) {
       annual_revenue_range: form.elements.annual_revenue_range.value || null,
       employee_count_range: form.elements.employee_count_range.value || null,
       tax_exempt_status: form.elements.tax_exempt_status.value || null,
+      demographics: {
+        ...Object.fromEntries(Object.entries(demographics).filter(([k]) => !demoKeys.includes(k))),
+        ...Object.fromEntries(demoBoxes.filter((b) => b.checked).map((b) => [b.value, true])),
+      },
       years_in_operation: form.elements.years_in_operation.value === "" ? null : Number(form.elements.years_in_operation.value),
     };
     if (body.years_in_operation !== null && !(body.years_in_operation >= 0 && body.years_in_operation <= 200)) {

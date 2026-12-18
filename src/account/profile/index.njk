@@ -41,6 +41,18 @@ permalink: /account/profile/index.html
     <div class="field"><label for="tax_exempt_status">Tax status <span class="opt">(optional)</span></label>
       <select class="select" id="tax_exempt_status" name="tax_exempt_status"><option value="">Prefer not to say</option><option value="501c3">501(c)(3)</option><option value="501c6">501(c)(6)</option><option value="for_profit">For-profit</option><option value="llc">LLC</option><option value="other">Other</option></select></div>
   </div>
+  <fieldset class="field" aria-describedby="demo-hint">
+    <legend>Does any of this describe your organization? <span class="opt">(optional)</span></legend>
+    <p class="hint" id="demo-hint">Some funders set grants aside for these groups. We only use your answers to match grants, never to contact you, and you can change or clear them any time. Skip this if you prefer.</p>
+    <div class="choices choices--2">
+      <label class="choice"><input type="checkbox" name="demographics" value="woman_owned"><span>Woman-owned or led</span></label>
+      <label class="choice"><input type="checkbox" name="demographics" value="minority_owned"><span>Minority-owned or led</span></label>
+      <label class="choice"><input type="checkbox" name="demographics" value="veteran_owned"><span>Veteran-owned or led</span></label>
+      <label class="choice"><input type="checkbox" name="demographics" value="disability_owned"><span>Owned or led by a person with a disability</span></label>
+      <label class="choice"><input type="checkbox" name="demographics" value="lgbtq_owned"><span>LGBTQ+-owned or led</span></label>
+      <label class="choice"><input type="checkbox" name="demographics" value="rural"><span>In a rural area</span></label>
+    </div>
+  </fieldset>
   <div class="btn-row"><button class="btn btn--primary" type="submit">Save profile</button><span class="small" data-status></span></div>
 </form>
 <div class="card measure" data-next hidden>
