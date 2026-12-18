@@ -25,6 +25,8 @@
   <div class="stripe" aria-hidden="true"></div>
   <div class="acct-header__bar">
     <a href="/account/" class="acct-logo" aria-label="Grant Propel account"><img src="/img/logo.svg" width="238" height="34" alt="Grant Propel"></a>
+    <button type="button" class="acct-menu" data-menu aria-expanded="false" aria-controls="acct-panel" hidden><span class="acct-menu__bars" aria-hidden="true"></span><span>Menu</span></button>
+    <div class="acct-panel" id="acct-panel" data-panel>
     <nav class="acct-nav" aria-label="Account" data-nav hidden>
       <a href="/account/" data-nav-link="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Overview</span></a>
       <a href="/account/profile/" data-nav-link="profile"><svg aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span></a>
@@ -34,6 +36,7 @@
     <div class="acct-user" data-user hidden>
       <p class="small" data-user-email></p>
       <button type="button" class="acct-nav__out" data-signout>Sign out</button>
+    </div>
     </div>
     <a class="acct-header__site" href="/" data-site-link>Back to grantpropel.com</a>
   </div>

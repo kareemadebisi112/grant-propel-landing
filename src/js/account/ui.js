@@ -78,4 +78,12 @@ export function formatDate(iso) {
   return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
+// One rule, shown the same way everywhere: 10+ characters with a letter and a number. The server checks the rest.
+export function passwordProblem(pw) {
+  if (pw.length < 10) return "Your password needs at least 10 characters.";
+  if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) return "Your password needs at least one letter and one number.";
+  return "";
+}
+export const PASSWORD_HINT = "At least 10 characters, with a letter and a number. Avoid common passwords.";
+
 export function go(url) { location.assign(url); }

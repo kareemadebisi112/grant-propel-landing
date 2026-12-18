@@ -1,5 +1,5 @@
 import { api, signOut } from "../api.js";
-import { $, el, busy, notify, formValues, initPasswordToggles, formatDate, clearInvalid } from "../ui.js";
+import { $, el, busy, notify, formValues, initPasswordToggles, formatDate, clearInvalid, passwordProblem } from "../ui.js";
 
 export async function init({ account }) {
   initPasswordToggles();
@@ -81,7 +81,8 @@ export async function init({ account }) {
     clearInvalid(pwForm);
     const v = formValues(pwForm);
     if (!v.current_password || !v.new_password) return notify(pwNotice, "error", "Enter your current password and a new one.");
-    if (v.new_password.length < 8) { $("#new_password").setAttribute("aria-invalid", "true"); return notify(pwNotice, "error", "Your new password needs at least 8 characters."); }
+    const weak = passwordProblem(v.new_password);
+    if (weak) { $("#new_password").setAttribute("aria-invalid", "true"); return notify(pwNotice, "error", weak.replace("Your password", "Your new password")); }
     const btn = $("button[type=submit]", pwForm);
     busy(btn, true, "Changing");
     const res = await api.changePassword(v.current_password, v.new_password);

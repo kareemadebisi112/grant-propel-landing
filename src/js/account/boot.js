@@ -15,12 +15,24 @@ function showNav(signOutOnly = false, email = "") {
   document.body.classList.toggle("has-side", !signOutOnly);
   nav.hidden = signOutOnly;
   $("[data-site-link]").hidden = true;
+  if (!signOutOnly) setupMenu();
   const current = $(`[data-nav-link="${page}"]`);
   if (current) current.setAttribute("aria-current", "page");
   $("[data-signout]").addEventListener("click", async () => {
     await signOut();
     location.assign("/account/signin/");
   });
+}
+
+// Hamburger on phones: the nav and sign out live in a panel that opens under the logo bar.
+function setupMenu() {
+  const btn = $("[data-menu]"), header = $(".acct-header");
+  btn.hidden = false;
+  const set = (open) => { header.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); } });
+  document.addEventListener("pointerdown", (e) => { if (!header.contains(e.target)) set(false); });
+  matchMedia("(min-width: 900px)").addEventListener("change", () => set(false));
 }
 
 function loading(text = "Loading") {

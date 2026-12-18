@@ -1,5 +1,5 @@
 import { api, session } from "../api.js";
-import { $, busy, formValues, initPasswordToggles, notify, clearInvalid } from "../ui.js";
+import { $, busy, formValues, initPasswordToggles, notify, clearInvalid, passwordProblem } from "../ui.js";
 
 export function init() {
   initPasswordToggles();
@@ -17,9 +17,10 @@ export function init() {
       $("#" + missing).focus();
       return notify(notice, "error", "Please fill in every field.");
     }
-    if (v.password.length < 8) {
+    const weak = passwordProblem(v.password);
+    if (weak) {
       $("#password").setAttribute("aria-invalid", "true");
-      return notify(notice, "error", "Your password needs at least 8 characters.", { focus: true });
+      return notify(notice, "error", weak, { focus: true });
     }
     notify(notice, "info", "");
     busy(submit, true, "Creating your account");
