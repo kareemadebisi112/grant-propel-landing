@@ -22,6 +22,11 @@ export function init() {
       $("#password").setAttribute("aria-invalid", "true");
       return notify(notice, "error", weak, { focus: true });
     }
+    if (!form.elements.agree.checked) {
+      form.elements.agree.setAttribute("aria-invalid", "true");
+      form.elements.agree.focus();
+      return notify(notice, "error", "Please tick the box to agree to the Terms of Service and Privacy Policy.", { focus: true });
+    }
     notify(notice, "info", "");
     busy(submit, true, "Creating your account");
     const created = await api.signUp({ email: v.email, password: v.password, first_name: v.first_name, last_name: v.last_name });

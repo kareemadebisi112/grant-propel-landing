@@ -5,4 +5,5 @@ module.exports = {
   planName: "Grants That Fit",
   priceLabel: "$8 a month",
   supportEmail: "hello@grantpropel.com",
+  postalAddress: "7661 Arundel Mills Blvd, Ste 1084, Hanover, MD 21076",
 };
