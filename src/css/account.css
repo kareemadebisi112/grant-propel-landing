@@ -110,8 +110,6 @@ button, input, select { font: inherit; color: inherit; }
 .acct-footer { background: var(--gp-forest); color: var(--gp-white); padding: var(--gp-space-5); text-align: center; font-size: 15px; }
 .acct-footer a { color: var(--gp-white); margin-left: 16px; }
 .acct-footer a:hover { color: var(--gp-sage); }
-.acct-footer p + p { margin-top: 6px; }
-.acct-footer__address { font-size: 14px; color: var(--gp-sage); }
 
 /* Type */
 .h1, h1 { font-family: var(--gp-font-head); font-weight: var(--gp-weight-head); font-size: clamp(30px, 5vw, 40px); line-height: 1.1; }

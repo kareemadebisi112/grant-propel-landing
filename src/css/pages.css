@@ -20,7 +20,6 @@ body.subpage { background: var(--white); }
 }
 .subfooter a { margin-left: 16px; text-decoration: underline; text-underline-offset: 3px; }
 .subfooter a:hover { color: var(--green); }
-.subfooter__address { margin-top: 6px; font-size: 14px; }
 
 /* 404 + redirect */
 .not-found {
