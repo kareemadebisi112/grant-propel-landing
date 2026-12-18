@@ -81,6 +81,10 @@ export async function init({ account }) {
     if (!saved.ok) return notify(notice, "error", saved.message, { focus: true });
     const d = saved.data.data;
     showState(d.is_complete, d.missing_fields);
-    notify(notice, "ok", d.is_complete ? "Saved. Your profile is complete." : "Saved. A few details are still needed before we can match grants.", { focus: true });
+    const left = (d.missing_fields || []).map((m) => REQUIRED_LABELS[m] || m);
+    const text = d.is_complete ? "Saved. Your profile is complete."
+      : left.length === 4 ? "Nothing saved yet. We still need your organization type, state, city, and what your organization does."
+      : "Saved. Still needed before we can match grants: " + left.join(", ") + ".";
+    notify(notice, d.is_complete || left.length < 4 ? "ok" : "warn", text, { focus: true });
   });
 }

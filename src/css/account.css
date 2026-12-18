@@ -262,3 +262,12 @@ dialog .btn-row { margin-top: var(--gp-space-5); }
 .card, .btn, .input, .select { transition: border-color .15s, background-color .15s, color .15s; }
 .btn:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Spacing and widths: one rhythm for stacked cards, notices match the content width. */
+.grid > .card + .card { margin-top: 0; }
+.price { margin-top: var(--gp-space-3); }
+.price + .small { margin-top: var(--gp-space-2); }
+.card > .facts { margin-top: var(--gp-space-5); }
+.facts .pill { margin-top: 0; }
+body[data-page="profile"] [data-notice], body[data-page="billing"] [data-notice] { max-width: 760px; margin-bottom: var(--gp-space-5); }
+[data-notice] { scroll-margin-top: var(--gp-space-5); }

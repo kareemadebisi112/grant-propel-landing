@@ -37,6 +37,7 @@ export function notify(target, kind, text, { focus = false, link } = {}) {
   target.append(icon, body);
   target.hidden = false;
   if (focus) { target.tabIndex = -1; target.focus(); }
+  else if (kind === "error" || kind === "ok") target.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 export function busy(button, on, label) {

@@ -18,9 +18,10 @@ export async function init({ account }) {
     const b = res.data.data;
     facts.replaceChildren();
     actions.replaceChildren();
-    const row = (k, v) => facts.append(el("div", {}, el("dt", { text: k }), el("dd", { text: v })));
-    row("Status", STATUS_TEXT[b.status] || b.status);
-    if (b.is_subscribed && b.current_period_end) row(b.cancel_at_period_end ? "Ends on" : "Renews on", formatDate(b.current_period_end));
+    const row = (k, v) => facts.append(el("div", {}, el("dt", { text: k }), el("dd", {}, v)));
+    const on = b.is_subscribed && !b.cancel_at_period_end && b.status !== "past_due";
+    row("Status", el("span", { class: "pill" + (on ? " pill--on" : "") }, STATUS_TEXT[b.status] || b.status));
+    if (b.is_subscribed && b.current_period_end) row(b.cancel_at_period_end ? "Ends on" : "Renews on", document.createTextNode(formatDate(b.current_period_end)));
 
     if (b.is_subscribed && b.cancel_at_period_end) {
       notify(notice, "info", `Your subscription is cancelled. You'll keep getting issues until ${formatDate(b.current_period_end)}.`);
