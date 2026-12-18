@@ -1,0 +1,23 @@
+---
+title: Billing
+page_id: billing
+access: private
+permalink: /account/billing/index.html
+---
+<div class="page-head">
+  <h1>Billing</h1>
+  <p class="lede">One plan: {{ app.planName }}, {{ app.priceLabel }}. Payments are handled securely by Stripe.</p>
+</div>
+<div class="notice" data-notice hidden></div>
+<section class="card" data-plan>
+  <h2>{{ app.planName }}</h2>
+  <p class="price">{{ app.priceLabel }}</p>
+  <p class="small">Launch pricing. Your matched grants arrive by email on the first Thursday of each month.</p>
+  <dl class="facts" data-facts></dl>
+  <div class="btn-row mt" data-actions></div>
+</section>
+<section class="card" data-interstitial hidden>
+  <h2 data-i-title></h2>
+  <p data-i-text></p>
+  <div class="btn-row mt" data-i-actions></div>
+</section>

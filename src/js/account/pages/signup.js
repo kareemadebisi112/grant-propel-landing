@@ -1,0 +1,43 @@
+import { api, session } from "../api.js";
+import { $, busy, formValues, initPasswordToggles, notify, clearInvalid } from "../ui.js";
+
+export function init() {
+  initPasswordToggles();
+  const form = $("#signup-form");
+  const notice = $("[data-notice]", form);
+  const submit = $("button[type=submit]", form);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearInvalid(form);
+    const v = formValues(form);
+    const missing = ["first_name", "last_name", "email", "password"].find((k) => !v[k]);
+    if (missing) {
+      $("#" + missing).setAttribute("aria-invalid", "true");
+      $("#" + missing).focus();
+      return notify(notice, "error", "Please fill in every field.");
+    }
+    if (v.password.length < 8) {
+      $("#password").setAttribute("aria-invalid", "true");
+      return notify(notice, "error", "Your password needs at least 8 characters.", { focus: true });
+    }
+    notify(notice, "info", "");
+    busy(submit, true, "Creating your account");
+    const created = await api.signUp({ email: v.email, password: v.password, first_name: v.first_name, last_name: v.last_name });
+    if (!created.ok) {
+      busy(submit, false);
+      const exists = /already registered/i.test(created.message);
+      return notify(notice, "error", created.message, { focus: true, link: exists ? { href: "/account/signin/", text: "Sign in instead." } : undefined });
+    }
+    // Sign-up returns no tokens, so sign in with the same details. The verification code is already on its way.
+    session.pendingEmail = v.email.toLowerCase();
+    const signedIn = await api.signIn(v.email, v.password);
+    if (signedIn.ok) {
+      const { access, refresh } = signedIn.data.data;
+      session.set(access, refresh);
+      location.assign("/account/verify/");
+    } else {
+      location.assign("/account/signin/?created=1");
+    }
+  });
+}

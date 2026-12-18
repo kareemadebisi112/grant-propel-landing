@@ -1,0 +1,50 @@
+---
+title: Your profile
+page_id: profile
+access: private
+permalink: /account/profile/index.html
+---
+<div class="page-head measure">
+  <h1>Your profile</h1>
+  <p class="lede">We match grants to this, so the more accurate it is, the better your email. The first four are needed before we can match anything.</p>
+</div>
+<div class="notice" data-notice hidden></div>
+<form class="card form measure" id="profile-form" novalidate>
+  <fieldset class="field">
+    <legend>What kind of organization are you?</legend>
+    <div class="choices choices--2">
+      <label class="choice"><input type="radio" name="org_type" value="smb"><span>Small business</span></label>
+      <label class="choice"><input type="radio" name="org_type" value="nonprofit"><span>Nonprofit</span></label>
+    </div>
+  </fieldset>
+  <div class="row row--2">
+    <div class="field"><label for="location_city">City</label><input class="input" id="location_city" name="location_city" autocomplete="address-level2" maxlength="100"></div>
+    <div class="field"><label for="location_state">State</label><select class="select" id="location_state" name="location_state" autocomplete="address-level1"><option value="">Choose a state</option></select></div>
+  </div>
+  <div class="field">
+    <label for="sector-input">What does your organization do?</label>
+    <p class="hint" id="sector-hint">Add the kinds of work you do, one at a time, for example food service, retail or youth education. Press Enter to add each one.</p>
+    <div class="tag-add"><input class="input" id="sector-input" maxlength="60" aria-describedby="sector-hint" autocomplete="off"><button class="btn btn--secondary" type="button" data-add-sector>Add</button></div>
+    <ul class="tags" data-sectors aria-label="Your sectors"></ul>
+  </div>
+  <h2>Optional details</h2>
+  <p class="hint">These make your match scores more accurate. Skip any you like.</p>
+  <div class="field"><label for="organization_name">Organization name <span class="opt">(optional)</span></label><input class="input" id="organization_name" name="organization_name" maxlength="255" autocomplete="organization"></div>
+  <div class="row row--2">
+    <div class="field"><label for="years_in_operation">Years in operation <span class="opt">(optional)</span></label><input class="input" id="years_in_operation" name="years_in_operation" type="number" inputmode="numeric" min="0" max="200"></div>
+    <div class="field"><label for="annual_revenue_range">Annual revenue <span class="opt">(optional)</span></label>
+      <select class="select" id="annual_revenue_range" name="annual_revenue_range"><option value="">Prefer not to say</option><option value="under_50k">Under $50K</option><option value="50k_100k">$50K to $100K</option><option value="100k_500k">$100K to $500K</option><option value="500k_1m">$500K to $1M</option><option value="over_1m">Over $1M</option></select></div>
+  </div>
+  <div class="row row--2">
+    <div class="field"><label for="employee_count_range">Employees <span class="opt">(optional)</span></label>
+      <select class="select" id="employee_count_range" name="employee_count_range"><option value="">Prefer not to say</option><option value="solo">Just me</option><option value="2_5">2 to 5</option><option value="6_20">6 to 20</option><option value="21_plus">21 or more</option></select></div>
+    <div class="field"><label for="tax_exempt_status">Tax status <span class="opt">(optional)</span></label>
+      <select class="select" id="tax_exempt_status" name="tax_exempt_status"><option value="">Prefer not to say</option><option value="501c3">501(c)(3)</option><option value="501c6">501(c)(6)</option><option value="for_profit">For-profit</option><option value="llc">LLC</option><option value="other">Other</option></select></div>
+  </div>
+  <div class="btn-row"><button class="btn btn--primary" type="submit">Save profile</button><span class="small" data-status></span></div>
+</form>
+<div class="card measure" data-next hidden>
+  <h2>Next: subscribe</h2>
+  <p>Your profile is ready. Subscribe to get your matched grants by email each month.</p>
+  <div class="btn-row mt"><a class="btn btn--primary" href="/account/billing/">Go to billing</a></div>
+</div>
