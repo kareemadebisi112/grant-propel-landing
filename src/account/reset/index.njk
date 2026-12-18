@@ -1,0 +1,31 @@
+---
+title: Choose a new password
+page_id: reset
+access: open
+permalink: /account/reset/index.html
+---
+<div class="narrow">
+  <div class="page-head">
+    <h1 data-title>Choose a new password</h1>
+    <p class="lede" data-lede>You'll be signed out everywhere and asked to sign in again.</p>
+  </div>
+  <div class="card" data-form-card>
+    <div class="notice" data-notice hidden></div>
+    <form class="form" id="reset-form" novalidate>
+      <div class="field">
+        <label for="new_password1">New password</label>
+        <div class="pw"><input class="input" id="new_password1" name="new_password1" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="pw-hint"><button type="button" class="pw__toggle" aria-pressed="false">Show</button></div>
+        <p class="hint" id="pw-hint">At least 10 characters, with a letter and a number. Avoid common passwords.</p>
+      </div>
+      <div class="field">
+        <label for="new_password2">Confirm new password</label>
+        <div class="pw"><input class="input" id="new_password2" name="new_password2" type="password" autocomplete="new-password" maxlength="128" required><button type="button" class="pw__toggle" aria-pressed="false">Show</button></div>
+      </div>
+      <button class="btn btn--primary" type="submit">Change password</button>
+    </form>
+  </div>
+  <div class="card" data-expired hidden>
+    <p>Reset links only work once, and they expire after a few days. Ask for a new one and we'll email it right away.</p>
+    <div class="btn-row mt"><a class="btn btn--primary" href="/account/forgot/">Send a new link</a></div>
+  </div>
+</div>

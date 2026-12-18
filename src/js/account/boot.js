@@ -1,5 +1,6 @@
 // Runs on every account page: guards by data-auth, shows the nav, then loads the page's own module.
 //   data-auth="guest"   sign-up, sign-in, forgot: signed-in people are sent to the overview
+//   data-auth="open"    reset password: works whether or not someone is signed in
 //   data-auth="verify"  the verify screen: needs a session or a just-created account
 //   data-auth="private" everything else: needs a session and a verified email
 import { api, session, signOut, signedOutRedirect } from "./api.js";
@@ -44,8 +45,8 @@ function loading(text = "Loading") {
 }
 
 async function start() {
-  if (mode === "guest") {
-    if (session.signedIn) { location.replace("/account/"); return; }
+  if (mode === "guest" || mode === "open") {
+    if (mode === "guest" && session.signedIn) { location.replace("/account/"); return; }
     return load({ account: null });
   }
   if (!session.signedIn) {

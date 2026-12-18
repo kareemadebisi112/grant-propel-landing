@@ -85,6 +85,7 @@ export const api = {
   signUp: (b) => request("/auth/sign-up/", { method: "POST", body: b, auth: false }),
   signIn: (email, password) => request("/auth/sign-in/", { method: "POST", body: { email, password }, auth: false }),
   verifyEmail: (email, otp) => request("/auth/verify-email/", { method: "POST", body: otp ? { email, otp } : { email }, auth: false }),
+  resetConfirm: (body) => request("/auth/custom-password/reset/confirm/", { method: "POST", body, auth: false }),
   forgotPassword: (email) => request("/auth/custom-password/reset/", { method: "POST", body: { email }, auth: false }),
   // Signed in
   account: () => request("/auth/account/"),
