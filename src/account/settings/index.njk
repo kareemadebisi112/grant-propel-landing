@@ -28,6 +28,13 @@ permalink: /account/settings/index.html
   </section>
 
   <section class="card">
+    <h2>News and offers</h2>
+    <label class="agree"><input type="checkbox" id="marketing" name="marketing" disabled><span class="agree__text">Send me occasional news and offers from Grant Propel.</span></label>
+    <p class="hint">This is separate from your monthly grants email and your account emails. Turn it off any time and we'll stop.</p>
+    <div class="notice" data-notice-marketing hidden></div>
+  </section>
+
+  <section class="card">
     <h2>Change your password</h2>
     <form class="form" id="password-form" novalidate>
       <div class="field"><label for="current_password">Current password</label><div class="pw"><input class="input" id="current_password" name="current_password" type="password" autocomplete="current-password" maxlength="128" required><button class="pw__toggle" type="button" aria-pressed="false">Show</button></div></div>

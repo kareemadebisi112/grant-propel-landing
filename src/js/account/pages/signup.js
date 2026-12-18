@@ -29,7 +29,7 @@ export function init() {
     }
     notify(notice, "info", "");
     busy(submit, true, "Creating your account");
-    const created = await api.signUp({ email: v.email, password: v.password, first_name: v.first_name, last_name: v.last_name });
+    const created = await api.signUp({ email: v.email, password: v.password, first_name: v.first_name, last_name: v.last_name, accept_terms: true, marketing_opt_in: form.elements.marketing.checked });
     if (!created.ok) {
       busy(submit, false);
       const exists = /already registered/i.test(created.message);

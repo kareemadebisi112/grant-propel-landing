@@ -21,6 +21,20 @@ export async function init({ account }) {
     notify(nameNotice, res.ok ? "ok" : "error", res.ok ? "Saved." : res.message);
   });
 
+  // ---- news and offers (marketing): its own choice, saved as soon as it is changed
+  const marketing = $("#marketing");
+  const marketingNotice = $("[data-notice-marketing]");
+  marketing.checked = Boolean(account.marketing_enabled);
+  marketing.disabled = false;
+  marketing.addEventListener("change", async () => {
+    const wanted = marketing.checked;
+    marketing.disabled = true;
+    const res = await api.updateAccount({ marketing_enabled: wanted });
+    marketing.disabled = false;
+    if (!res.ok) { marketing.checked = !wanted; return notify(marketingNotice, "error", res.message, { focus: true }); }
+    notify(marketingNotice, "ok", wanted ? "Saved. You'll get occasional news and offers." : "Saved. We won't send you news and offers.");
+  });
+
   // ---- monthly email
   const emailText = $("[data-email-status]");
   const emailActions = $("[data-email-actions]");
