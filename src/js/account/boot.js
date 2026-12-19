@@ -63,6 +63,7 @@ async function start() {
   if (mode === "private" && !account.email_verified) { location.replace("/account/verify/"); return; }
   if (mode === "verify" && account.email_verified) { location.replace("/account/"); return; }
   showNav(mode === "verify", account.email);
+  if (mode === "private") import("./nav.js").then((m) => m.setupNav()); // move between pages without reloading
   content.forEach((n) => (n.hidden = false));
   return load({ account });
 }
