@@ -374,11 +374,16 @@ input {
   color: var(--green);
 }
 
-.nav__cta {
+.nav__auth {
   position: absolute;
-  left: 1103px;
+  right: 149px;
   top: 38px;
-  width: 188px;
+  display: flex;
+  gap: 12px;
+}
+
+.nav__auth .btn {
+  padding: 2px 26px 0;
 }
 
 .hero {
@@ -1037,7 +1042,7 @@ input {
 
   .nav__logo,
   .nav__links,
-  .nav__cta {
+  .nav__auth {
     position: static;
   }
 
@@ -1053,8 +1058,8 @@ input {
     gap: 32px;
   }
 
-  .nav__cta {
-    width: auto;
+  .nav__auth {
+    flex: none;
   }
 
   .hero {
@@ -1298,7 +1303,7 @@ input {
   }
 
   .nav__logo img {
-    width: 168px;
+    width: 140px;
   }
 
   .nav__links {
@@ -1308,10 +1313,14 @@ input {
     height: 48px;
   }
 
-  .nav__cta {
-    height: 44px;
-    padding: 2px 18px 0;
-    font-size: 15px;
+  .nav__auth {
+    gap: 8px;
+  }
+
+  .nav__auth .btn {
+    height: 42px;
+    padding: 2px 14px 0;
+    font-size: 14px;
   }
 
   .hero {
