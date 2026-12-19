@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#051915">
 <title>{{ title }}</title>
+{% if app.isStaging %}<meta name="robots" content="noindex">{% endif %}
 {% include "social-meta.njk" %}
 <link rel="preload" href="/fonts/Poppins-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Poppins-Medium.woff" as="font" type="font/woff" crossorigin>

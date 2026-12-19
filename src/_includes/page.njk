@@ -7,7 +7,7 @@
 <title>{{ title }}</title>
 {% if redirectTo %}<meta http-equiv="refresh" content="0; url={{ redirectTo }}">
 <link rel="canonical" href="{{ site.url }}{{ redirectTo }}">
-{% else %}{% include "social-meta.njk" %}{% endif %}{% if noindex %}
+{% else %}{% include "social-meta.njk" %}{% endif %}{% if noindex or app.isStaging %}
 <meta name="robots" content="noindex">{% endif %}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/fonts/Poppins-Regular.woff" as="font" type="font/woff" crossorigin>
@@ -26,6 +26,7 @@
 <footer class="subfooter">
   <p>© {{ "now" | year }} Grant Propel. All rights reserved.
     <a href="mailto:hello@grantpropel.com">hello@grantpropel.com</a>
+    <a href="/terms/">Terms</a>
     <a href="/policy/">Privacy Policy</a></p>
 </footer>
 </body>

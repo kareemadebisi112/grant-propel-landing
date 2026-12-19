@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#003a2f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' {{ app.apiBase }}; base-uri 'self'; form-action 'self'; object-src 'none'">
+<title>{{ title }} | Grant Propel</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/Roboto-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/css/account.css">
+</head>
+<body data-page="{{ page_id }}" data-auth="{{ access }}">
+<a class="skip" href="#main">Skip to content</a>
+{% if app.isStaging %}<div class="env-badge" role="note"><strong>Test site</strong> Stripe test cards only. Nothing here is real.</div>{% endif %}
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8v5m0 3.5h.01M10.3 3.9L2.6 17.4A2 2 0 0 0 4.3 20.4h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="acct-header">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="acct-header__bar">
+    <a href="/account/" class="acct-logo" aria-label="Grant Propel account"><img src="/img/logo.svg" width="238" height="34" alt="Grant Propel"></a>
+    <button type="button" class="acct-menu" data-menu aria-expanded="false" aria-controls="acct-panel" hidden><span class="acct-menu__bars" aria-hidden="true"></span><span>Menu</span></button>
+    <div class="acct-panel" id="acct-panel" data-panel>
+    <nav class="acct-nav" aria-label="Account" data-nav hidden>
+      <a href="/account/" data-nav-link="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Overview</span></a>
+      <a href="/account/profile/" data-nav-link="profile"><svg aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span></a>
+      <a href="/account/billing/" data-nav-link="billing"><svg aria-hidden="true"><use href="#i-card"/></svg><span>Billing</span></a>
+      <a href="/account/settings/" data-nav-link="settings"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="acct-user" data-user hidden>
+      <p class="small" data-user-email></p>
+      <button type="button" class="acct-nav__out" data-signout>Sign out</button>
+    </div>
+    </div>
+    <a class="acct-header__site" href="/" data-site-link>Back to grantpropel.com</a>
+  </div>
+</header>
+<main id="main" class="acct-main" tabindex="-1">
+{{ content | safe }}
+</main>
+<footer class="acct-footer">
+  <p>&copy; {{ "now" | year }} Grant Propel. <a href="mailto:{{ app.supportEmail }}">{{ app.supportEmail }}</a> <a href="/terms/">Terms</a> <a href="/policy/">Privacy Policy</a></p>
+</footer>
+<script type="module" src="/js/account/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+---
+title: Sign in
+page_id: signin
+access: guest
+permalink: /account/signin/index.html
+---
+<div class="narrow">
+  <div class="page-head"><h1>Sign in</h1></div>
+  <div class="card">
+    <div class="notice" data-notice hidden></div>
+    <form class="form" id="signin-form" novalidate>
+      <div class="field"><label for="email">Email address</label><input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw"><input class="input" id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required><button class="pw__toggle" type="button" aria-pressed="false">Show</button></div>
+      </div>
+      <button class="btn btn--primary" type="submit">Sign in</button>
+      <p class="small"><a href="/account/forgot/">Forgot your password?</a> New here? <a href="/account/signup/">Create an account</a>.</p>
+    </form>
+  </div>
+</div>

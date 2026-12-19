@@ -1,0 +1,24 @@
+---
+title: Verify your email
+page_id: verify
+access: verify
+permalink: /account/verify/index.html
+---
+<div class="narrow">
+  <div class="page-head">
+    <h1>Check your email</h1>
+    <p class="lede">We sent a 6-digit code to <strong data-email>your email address</strong>. It expires in 59 minutes.</p>
+  </div>
+  <div class="card">
+    <div class="notice" data-notice hidden></div>
+    <form class="form" id="verify-form" novalidate>
+      <div class="field">
+        <label for="otp">Verification code</label>
+        <input class="input code-input" id="otp" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+      </div>
+      <button class="btn btn--primary" type="submit">Verify email</button>
+    </form>
+    <p class="small mt">Didn't get it? Check your spam folder, or <button class="link-btn" type="button" data-resend>send a new code</button>. <span data-wait></span></p>
+    <p class="small">Wrong address? <button class="link-btn" type="button" data-restart>Start over</button></p>
+  </div>
+</div>
