@@ -45,7 +45,10 @@ description: Grant Propel sends small businesses and nonprofits grant opportunit
           <a href="{{ l.href }}">{{ l.label }}</a>
           {%- endif %}{% endfor %}
         </nav>
-        <a href="#signup" class="btn btn--ghost nav__cta AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-nav" data-focus="input[type=email]">Send me grants</a>
+        <div class="nav__auth">
+          <a href="/account/signin/" class="btn btn--ghost AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-nav">Sign in</a>
+          <a href="/account/signup/" class="btn btn--white AhrefsAnalytics-event-cta_click AhrefsAnalytics-prop-location-nav">Sign up</a>
+        </div>
       </header>
       <div class="hero__inner container">
         <h1 class="hero__title reveal" style="--d: .1s">Funding that <br class="br-desktop">takes you further.</h1>
