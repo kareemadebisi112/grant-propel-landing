@@ -43,7 +43,8 @@ export function init() {
       session.set(access, refresh);
       location.assign("/account/verify/");
     } else {
-      location.assign("/account/signin/?created=1");
+      // The account exists but the automatic sign-in failed. Say why when it was the rate limit.
+      location.assign("/account/signin/?created=1" + (signedIn.status === 429 ? "&wait=1" : ""));
     }
   });
 }
