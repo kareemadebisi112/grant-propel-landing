@@ -1,4 +1,5 @@
 import { api } from "../api.js";
+import { PLAN_NAME, PRICE_LABEL, SUPPORT_EMAIL } from "../config.js";
 import { $, el, notify, formatDate } from "../ui.js";
 
 const icon = (id) => {
@@ -43,7 +44,7 @@ export async function init({ account }) {
       billing = (await api.billingStatus()).data?.data;
     }
     if (billing && billing.is_subscribed) notify(notice, "ok", "You're subscribed. Welcome aboard.");
-    else notify(notice, "warn", "We haven't seen your payment yet. If you were charged, it can take a minute to show up. Refresh this page, or write to us if it doesn't.", { link: { href: "mailto:hello@grantpropel.com", text: "hello@grantpropel.com" } });
+    else notify(notice, "warn", "We haven't seen your payment yet. If you were charged, it can take a minute to show up. Refresh this page, or write to us if it doesn't.", { link: { href: `mailto:${SUPPORT_EMAIL}`, text: SUPPORT_EMAIL } });
   } else if (params.get("checkout") === "canceled") {
     notify(notice, "info", "Checkout was canceled. You haven't been charged.");
   } else if (billing && billing.status === "past_due") {
@@ -60,7 +61,7 @@ export async function init({ account }) {
   // The one next step.
   let title, text, href, label;
   if (!complete) { title = "Finish your profile"; text = "We still need a few details about your organization. It takes about two minutes, and your matches depend on it."; href = "/account/profile/"; label = "Finish profile"; }
-  else if (!subscribed) { title = "Subscribe to Grants That Fit"; text = "Your profile is ready. Subscribe to get your matched grants by email each month."; href = "/account/billing/"; label = "Subscribe"; }
+  else if (!subscribed) { title = `Subscribe to ${PLAN_NAME}`; text = "Your profile is ready. Subscribe to get your matched grants by email each month."; href = "/account/billing/"; label = "Subscribe"; }
   if (title) {
     const bar = el("div", { class: "progress", role: "img", "aria-label": `${done} of 4 details done` }, ...fields.map((f) => el("i", { class: f[1] ? "is-done" : "" })));
     root.append(el("section", { class: "next", "aria-labelledby": "next-title" },
@@ -79,8 +80,8 @@ export async function init({ account }) {
   root.append(el("div", { class: "fact-row" },
     el("article", { class: "card fact" }, el("p", { class: "fact__label", text: "Your profile" }), el("p", { class: "fact__figure", text: `${done} of 4` }),
       el("p", { class: "fact__detail", text: complete ? "Everything we need for matching is in." : "Needed before we can match grants." }), pill(complete, complete ? "Complete" : "Needs details", true)),
-    el("article", { class: "card fact" }, el("p", { class: "fact__label", text: "Your plan" }), el("p", { class: "fact__figure", text: "Grants That Fit" }),
-      el("p", { class: "fact__detail", text: subscribed ? (ends ? `Ends on ${formatDate(billing.current_period_end)}.` : `Renews on ${formatDate(billing.current_period_end)}.`) : "$8 a month, billed by Stripe. Cancel any time." }),
+    el("article", { class: "card fact" }, el("p", { class: "fact__label", text: "Your plan" }), el("p", { class: "fact__figure", text: PLAN_NAME }),
+      el("p", { class: "fact__detail", text: subscribed ? (ends ? `Ends on ${formatDate(billing.current_period_end)}.` : `Renews on ${formatDate(billing.current_period_end)}.`) : `${PRICE_LABEL}, billed by Stripe. Cancel any time.` }),
       pill(subscribed && !ends, subscribed ? (ends ? "Ending" : "Active") : "Not subscribed", subscribed && !ends)),
     el("article", { class: "card fact" }, el("p", { class: "fact__label", text: "Your next email" }), el("p", { class: "fact__figure", text: issue }),
       el("p", { class: "fact__detail", text: subscribed && !ends ? "Grants go out on the first Thursday of each month." : "Grants go out on the first Thursday of each month. Subscribe to get it." }))));
@@ -94,8 +95,8 @@ export async function init({ account }) {
     return li;
   }));
   const rows = el("dl", { class: "rows" },
-    el("div", {}, el("dt", { text: "Plan" }), el("dd", { text: "Grants That Fit" })),
-    el("div", {}, el("dt", { text: "Price" }), el("dd", { text: "$8 a month" })),
+    el("div", {}, el("dt", { text: "Plan" }), el("dd", { text: PLAN_NAME })),
+    el("div", {}, el("dt", { text: "Price" }), el("dd", { text: PRICE_LABEL })),
     el("div", {}, el("dt", { text: "Status" }), el("dd", { text: subscribed ? (ends ? "Ending" : "Active") : "Not subscribed" })));
   root.append(el("div", { class: "panels" },
     el("section", { class: "card" }, el("h2", { text: "What we use to match grants" }), list),

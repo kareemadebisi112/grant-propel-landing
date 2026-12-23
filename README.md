@@ -16,6 +16,10 @@ Static site built with [Eleventy](https://www.11ty.dev/).
 - `src/survey/` — self-contained survey page
 - `docs/signup-backend.md` — what the backend needs to accept from the new signup form
 
+## Shared facts
+
+`src/_data/config.js` is the source of truth for survey open and close dates, plan name and price, contact details and the legal effective date. Change them there, then build and deploy.
+
 ## Account pages (`/account/`)
 
 Sign-up, email verification, sign-in, forgot password, profile, billing and settings. Plain JavaScript modules, no build step beyond Eleventy.

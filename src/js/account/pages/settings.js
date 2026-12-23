@@ -1,5 +1,6 @@
 import { api, signOut } from "../api.js";
 import { $, el, busy, notify, formValues, initPasswordToggles, formatDate, clearInvalid, passwordProblem } from "../ui.js";
+import { SUPPORT_EMAIL } from "../config.js";
 
 export async function init({ account }) {
   initPasswordToggles();
@@ -81,7 +82,7 @@ export async function init({ account }) {
     paintEmail(account);
     if (res.data.data.billing === "failed") {
       // Emails stopped, but Stripe could not be told. Never claim billing ended when it did not.
-      notify(emailNotice, "warn", "Your emails have stopped, but we couldn't cancel your billing automatically. We've been alerted. Write to us and we'll sort it out.", { link: { href: "mailto:hello@grantpropel.com", text: "hello@grantpropel.com" } });
+      notify(emailNotice, "warn", "Your emails have stopped, but we couldn't cancel your billing automatically. We've been alerted. Write to us and we'll sort it out.", { link: { href: `mailto:${SUPPORT_EMAIL}`, text: SUPPORT_EMAIL } });
     } else {
       notify(emailNotice, "ok", "You're unsubscribed. We've emailed you a confirmation.");
     }

@@ -1,7 +1,8 @@
 ---
 layout: page.njk
 title: Terms of Service — Grant Propel
-description: The terms for using Grant Propel and its Grants That Fit monthly email.
+eleventyComputed:
+  description: "The terms for using Grant Propel and its {{ config.plan.name }} monthly email."
 permalink: /terms/index.html
 ---
 {# Interim draft. Not legal advice. To be replaced by the lawyer-reviewed terms. #}
@@ -9,7 +10,7 @@ permalink: /terms/index.html
 <section class="policy">
   <div class="policy-inner">
     <h1>Grant Propel Terms of Service</h1>
-    <p class="policy-effective"><strong>Effective Date:</strong> February 5, 2027</p>
+    <p class="policy-effective"><strong>Effective Date:</strong> {{ config.legal.effectiveDate }}</p>
 
     <h2>Agreement</h2>
     <p>These terms are an agreement between you and Grant Propel LLC ("we," "us," "our"). They cover the Grant Propel website, your account, our monthly email, and the Grant Propel mobile application (the "Services"). By creating an account or using the Services you agree to these terms and to our <a href="/policy/">Privacy Policy</a>. If you do not agree, do not use the Services.</p>
@@ -20,15 +21,15 @@ permalink: /terms/index.html
     <p><strong>It is information, not advice and not a promise.</strong> A fit score is our estimate of how well a grant matches what you told us. It is not a guarantee that you are eligible, that a funder will accept your application, or that you will receive money. Grant details, amounts and deadlines come from funders and can change or be wrong. Always read the funder's own page and rules before you apply. We are not a grant writer, a law firm, or an accountant, and we do not apply for grants on your behalf.</p>
 
     <h2>Your Account</h2>
-    <p>Give us accurate information and keep it up to date, because your matches depend on it. Keep your password private and tell us at <a href="mailto:hello@grantpropel.com">hello@grantpropel.com</a> if you think someone else has used your account. You are responsible for what happens under your account. You may not share one subscription between several organizations, resell or republish the grant lists, or copy the Services in bulk by automated means.</p>
+    <p>Give us accurate information and keep it up to date, because your matches depend on it. Keep your password private and tell us at <a href="mailto:{{ config.contact.supportEmail }}">{{ config.contact.supportEmail }}</a> if you think someone else has used your account. You are responsible for what happens under your account. You may not share one subscription between several organizations, resell or republish the grant lists, or copy the Services in bulk by automated means.</p>
 
     <h2>Subscription and Payment</h2>
-    <p>The Grants That Fit plan costs {{ app.priceLabel }}. We may change the price, and we will give you at least 30 days' notice by email before a new price applies to you. It renews automatically every month until you cancel. Payments are processed by Stripe, and by subscribing you authorize us, through Stripe, to charge your payment method each month. We do not store your full card number.</p>
+    <p>The {{ config.plan.name }} plan costs {{ app.priceLabel }}. We may change the price, and we will give you at least 30 days' notice by email before a new price applies to you. It renews automatically every month until you cancel. Payments are processed by Stripe, and by subscribing you authorize us, through Stripe, to charge your payment method each month. We do not store your full card number.</p>
     <p>If a payment fails, Stripe may try again, and we may pause your monthly email until the payment is resolved.</p>
 
     <h2>Cancelling</h2>
     <p>You can cancel at any time, from your account settings (Unsubscribe) or from the billing page. Cancelling stops future charges, and you keep your monthly email until the end of the month you have already paid for. Every monthly email also has an unsubscribe link, and unsubscribing from it cancels your subscription too. You can delete your account at any time from your account settings; deleting it ends your subscription right away and permanently removes your profile.</p>
-    <p>All payments are final: we do not give refunds once a payment has been made, except where the law requires it. If you think you were charged by mistake, write to <a href="mailto:hello@grantpropel.com">hello@grantpropel.com</a> and we will look into it.</p>
+    <p>All payments are final: we do not give refunds once a payment has been made, except where the law requires it. If you think you were charged by mistake, write to <a href="mailto:{{ config.contact.supportEmail }}">{{ config.contact.supportEmail }}</a> and we will look into it.</p>
 
     <h2>Emails</h2>
     <p>If you subscribe, you agree to receive the monthly grant email. We also send account emails, such as your verification code and password resets, as described in the Privacy Policy. If your profile is incomplete we may send reminders to finish it. We can only match grants to a complete profile, so an incomplete profile may mean you receive a message asking you to finish it instead of a list of grants.</p>
@@ -52,7 +53,7 @@ permalink: /terms/index.html
     <p>These terms are governed by the laws of the State of Maryland, without regard to its conflict-of-law rules. Disputes will be brought in the state or federal courts located in Maryland, and you agree to those courts' authority.</p>
 
     <h2>Contact</h2>
-    <p>Questions about these terms: <a href="mailto:hello@grantpropel.com">hello@grantpropel.com</a></p>
+    <p>Questions about these terms: <a href="mailto:{{ config.contact.supportEmail }}">{{ config.contact.supportEmail }}</a></p>
     <p>Grant Propel LLC, {{ app.postalAddress }}</p>
   </div>
 </section>

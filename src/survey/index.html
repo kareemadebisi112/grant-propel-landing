@@ -1,3 +1,6 @@
+---
+templateEngineOverride: njk
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,7 +9,7 @@
 <!-- Keep noindex: the survey is shared by link only. -->
 <meta name="robots" content="noindex">
 <title>2027 guide survey | Grant Propel</title>
-<!-- DRAFT 1 (Dec 7, 2026). Survey page for grantpropel.com/survey/, open Wed Dec 9 to Wed Dec 23, 2026.
+<!-- DRAFT 1 (Dec 7, 2026). Survey page for grantpropel.com/survey/, open and close dates in src/_data/config.js.
      It shapes the 2027 edition of the small-business guide (internal name Marcus Playbook), on sale Tue Jan 12.
      Vault note: 20 Ventures/GP - Grant Propel/Product/GP - 2027 Guide Survey (Dec 9 to 23).md (copy, question-to-decision table, setup steps).
      Built on Homepage v2 through css/guide.css, like the guide pages. No photos. The plane is the site's own logo.svg, unchanged.
@@ -146,7 +149,7 @@ textarea.field { min-height: 104px; resize: vertical; }
         <p class="lede">We&rsquo;re putting together the 2027 edition of our guide, and we want to hear how grants look from where you sit before we write it. Most answers are one tap. &ldquo;Never bothered with them&rdquo; is a fine answer.</p>
         <ul class="sv-facts">
           <li id="fact-count">12 questions</li>
-          <li>Open Dec 9 to Jan 15</li>
+          <li>Open {{ survey.opensShort }} to {{ survey.closesShort }}</li>
           <li>No name needed</li>
         </ul>
         <button type="button" class="btn btn-light" id="start">Start</button>
@@ -154,7 +157,7 @@ textarea.field { min-height: 104px; resize: vertical; }
         <noscript><p class="sv-note">This survey needs JavaScript turned on in your browser.</p></noscript>
       </section>
 
-      <div class="sv-small-head hide" id="small-head"><b>2027 guide survey</b><span>Open Dec 9 to Dec 23</span></div>
+      <div class="sv-small-head hide" id="small-head"><b>2027 guide survey</b><span>Open {{ survey.opensShort }} to {{ survey.closesShort }}</span></div>
 
       <!-- The questions: one group per screen -->
       <form class="sv-card hide" id="survey" novalidate aria-labelledby="step-title">
@@ -194,7 +197,7 @@ textarea.field { min-height: 104px; resize: vertical; }
 <script>
 {
 /* =====================================================================================
-   SURVEY CONFIG: the only block to change before the survey goes live.
+   SURVEY CONFIG: where answers go. Dates come from src/_data/config.js.
    route:
      'preview'      nothing is sent. The thank-you screen shows, and the answers go to the console. (default)
      'sheet'        answers POST as JSON to a Google Apps Script web app that adds a row to a Google Sheet.
@@ -202,15 +205,15 @@ textarea.field { min-height: 104px; resize: vertical; }
      'google-form'  answers POST to a Google Form. endpoint is the form's .../formResponse URL, and every
                     value in fields becomes that form's entry ID (entry.123456789). earlyCopyEndpoint is a
                     second form for the email, so the email never sits next to the answers.
-   opens / closes: the page shows "opens Wed Dec 9" before and "closed" after (live routes only).
+   opens / closes: set in src/_data/config.js. The page shows "not open yet" before and "closed" after (live routes only).
    fields: the column (or entry) name each answer is sent under. Change the right-hand side only.
    ===================================================================================== */
 const SURVEY_CONFIG = {
   route: 'sheet',
   endpoint: 'https://script.google.com/macros/s/AKfycby0KPlIWavR5nkeoXFm9HvTgzCy8uQCGalFbYZriAIK9VchSZztg21FdtWlulwczRuH/exec', // GP survey receiver v2, Mark's Sheet (Dec 9)
   earlyCopyEndpoint: '',
-  opens: '2026-12-09T00:00:00-05:00',
-  closes: '2026-12-23T23:59:59-05:00',
+  opens: '{{ survey.opensAt }}',
+  closes: '{{ survey.closesAt }}',
   fields: {
     version: 'version', source: 'source', status: 'status', last_step: 'last_step', response_id: 'response_id',
     who: 'q1_who', kind: 'q2_kind', kind_other: 'q2_kind_other', where: 'q3_where',
@@ -452,10 +455,10 @@ function endScreen(kind, extra) {
     body.innerHTML = '<p>This round is for people who run a business, are about to open one, or work for a nonprofit, so that’s all we need from you.</p>';
   } else if (kind === 'closed') {
     label.textContent = 'Closed'; h.textContent = 'This survey is closed.';
-    body.innerHTML = '<p>It ran from Dec 9 to Dec 23, 2026. Thanks for stopping by.</p>';
+    body.innerHTML = '<p>It ran from {{ survey.ranFromTo }}. Thanks for stopping by.</p>';
   } else if (kind === 'notyet') {
-    label.textContent = 'Not open yet'; h.textContent = 'This survey opens Wed Dec 9.';
-    body.innerHTML = '<p>Come back then. It stays open to Dec 23.</p>';
+    label.textContent = 'Not open yet'; h.textContent = 'This survey opens {{ survey.opensWeekday }}.';
+    body.innerHTML = '<p>Come back then. It stays open to {{ survey.closesShort }}.</p>';
   }
   if (preview && extra) { $('preview-json').textContent = JSON.stringify(extra, null, 2); $('preview-dump').classList.remove('hide'); }
   show('end');

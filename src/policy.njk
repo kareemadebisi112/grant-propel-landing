@@ -8,7 +8,7 @@ description: How Grant Propel collects, uses, and shares information when you us
 <section class="policy">
   <div class="policy-inner">
     <h1>Grant Propel Privacy Policy</h1>
-    <p class="policy-effective"><strong>Effective Date:</strong> February 5, 2027</p>
+    <p class="policy-effective"><strong>Effective Date:</strong> {{ config.legal.effectiveDate }}</p>
 
     {# Interim draft, to be replaced by the lawyer-reviewed policy. #}
     <h2>Overview</h2>
@@ -30,7 +30,7 @@ description: How Grant Propel collects, uses, and shares information when you us
     <p>We use your organization's city and state to match you with relevant funding opportunities.</p>
 
     <h3>Payment Information</h3>
-    <p>Grants That Fit is a paid monthly subscription. Payment is processed by Stripe. We do not see or store your full card number; Stripe handles payment data under its own security standards. We keep your Stripe customer and subscription identifiers, your subscription status, and your billing dates so we know whether your subscription is active. Stripe may send you receipts and notices about your payments.</p>
+    <p>{{ config.plan.name }} is a paid monthly subscription. Payment is processed by Stripe. We do not see or store your full card number; Stripe handles payment data under its own security standards. We keep your Stripe customer and subscription identifiers, your subscription status, and your billing dates so we know whether your subscription is active. Stripe may send you receipts and notices about your payments.</p>
 
     <h3>Grant & Application Activity</h3>
     <p>We store the grants you save and the status you assign to them (e.g., applied, won, declined). This information is tied to your account, visible only to you and authorized staff through internal administrative tools, and is not shared across users or used for analytics.</p>
@@ -96,13 +96,13 @@ description: How Grant Propel collects, uses, and shares information when you us
       <li>Request correction or deletion of your information (you can do most of this yourself from your profile and settings)</li>
       <li>Opt out of the sale of your information (we don't sell information, so this is already the case)</li>
     </ul>
-    <p>We won't discriminate against you for exercising these rights. To make a request, contact us at <a href="mailto:privacy@grantpropel.com">privacy@grantpropel.com</a>. We may need to verify your identity before completing certain requests.</p>
+    <p>We won't discriminate against you for exercising these rights. To make a request, contact us at <a href="mailto:{{ config.contact.privacyEmail }}">{{ config.contact.privacyEmail }}</a>. We may need to verify your identity before completing certain requests.</p>
 
     <h2>Changes to This Policy</h2>
     <p>We may update this policy as the app evolves. We'll update the effective date above when changes are made, and we'll notify you of material changes.</p>
 
     <h2>Contact Us</h2>
-    <p>Questions about this policy: <a href="mailto:privacy@grantpropel.com">privacy@grantpropel.com</a></p>
+    <p>Questions about this policy: <a href="mailto:{{ config.contact.privacyEmail }}">{{ config.contact.privacyEmail }}</a></p>
     <p>Grant Propel LLC, {{ app.postalAddress }}</p>
   </div>
 </section>
